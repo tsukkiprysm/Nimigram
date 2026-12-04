@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {useAuth} from "../../authContext/AuthContext.jsx";
+import {useAuth} from "../../contexts/AuthContext.jsx";
 import {db} from "../../firebase/firebase.js";
 import {getDocs, doc, collection, runTransaction} from "firebase/firestore";
 
@@ -46,15 +46,15 @@ export default function CompleteProfile() {
             //ler sobre o runTransaction
             await runTransaction(db, async (transaction) => {
                 //depois checar se o username está disponível
-                const userDocs = await getDocs(userCollectionRef)
-                    userDocs.forEach((doc) => {
+                const userDocs = await getDocs(userCollectionRef);
+                userDocs.forEach((doc) => {
                     const snapshotData = doc.data();
                     if(snapshotData.username === normalizedUsername) {
                         const usernameTakenError = new Error('Username já está em uso.')
                         usernameTakenError.code = 'username-taken'
                         throw usernameTakenError;
                     }
-                })
+                });
 
                 //se o username estiver disponível, criar o perfil do utilizador
                 transaction.set(doc(userCollectionRef, currentUser.uid), {

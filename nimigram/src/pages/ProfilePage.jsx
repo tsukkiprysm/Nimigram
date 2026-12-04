@@ -1,8 +1,8 @@
-import pfp1 from '../assets/pfp1.jpg'
 import arrowBack from "../assets/arrow_back.svg"
 import {Link, Navigate} from "react-router-dom";
-import {useAuth} from "../authContext/AuthContext.jsx";
+import {useAuth} from "../contexts/AuthContext.jsx";
 import {logout} from "../firebase/auth.js";
+import BlankPfp from "../assets/blank_pfp.svg"
 
 function ProfilePage(user) {
     const {userLoggedIn, userProfile} = useAuth();
@@ -19,7 +19,7 @@ function ProfilePage(user) {
                     </Link>
                 </div>
                 <div id={'profile-page-content'}>
-                    <img src={pfp1} alt={'Profile Picture'}/>
+                    <img src={userProfile.photoURL ? userProfile.photoURL : BlankPfp} alt={'Profile Picture'}/>
                     <h1>{userProfile && userProfile.name}</h1>
                     <p>{userProfile && userProfile.username}</p>
                     <p>{userProfile && userProfile.bio}</p>

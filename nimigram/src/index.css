@@ -7,10 +7,11 @@
     --color-blue: #BFC8D9;
     --color-red: #6A0E01;
     --color-text: #1C1C1C;
+    --font-family: Georgia, 'Times New Roman', Times, serif;
 }
 
 body {
     margin: 0;
-    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-family: var(--font-family);
     color: var(--color-text);
 }

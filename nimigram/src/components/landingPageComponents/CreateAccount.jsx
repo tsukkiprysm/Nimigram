@@ -1,6 +1,6 @@
 import {useRef, useState} from "react";
 import {createUser} from "../../firebase/auth.js";
-import {useAuth} from "../../authContext/AuthContext.jsx";
+import {useAuth} from "../../contexts/AuthContext.jsx";
 
 export default function CreateAccount() {
     const {userLoggedIn} = useAuth();

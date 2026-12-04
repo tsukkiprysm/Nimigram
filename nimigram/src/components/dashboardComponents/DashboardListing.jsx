@@ -1,15 +1,28 @@
-import {useState} from "react";
-import UserMail from "./UserMail.jsx";
-import UserSentMail from "./UserSentMail.jsx";
-import UserFriends from "./UserFriends.jsx";
+import Add from "../../assets/add.svg";
+import useIsMobile from "../useIsMobile.js";
+import {Navigate, useNavigate} from "react-router-dom";
 
 function DashboardListing(props) {
+
+    const isMobile = useIsMobile();
+
+    const navigate = useNavigate();
+
     return(
         <section id={'dashboard-listing'}>
-            <h1>{props.listName}</h1>
+            <div className={'dash-list-title'}>
+                <h1>{props.listName}</h1>
+                {props.listName === "Meus amigos" && <button onClick={() => props.setAddFriendModal(!props.addFriendModal)}>
+                                                        Adicionar amigo
+                                                     </button>}
+            </div>
             <hr></hr>
             <select></select>
             <div>{props.list}</div>
+            {!isMobile && <button className={'new-letter-button'}
+                                  onClick={() => {navigate('/carta/nova-carta')}}>
+                              <img src={Add} alt={'New letter'}/>
+                          </button>}
         </section>
     );
 }

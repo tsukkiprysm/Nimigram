@@ -1,0 +1,87 @@
+import {useEffect, useState} from "react";
+import {db} from "../../firebase/firebase.js"
+import {collection, doc, getDocs, addDoc, setDoc, onSnapshot} from "firebase/firestore";
+import {useAuth} from "../../contexts/AuthContext.jsx";
+
+function UserItem(props) {
+    const {currentUser} = useAuth();
+
+    //o botão precisa ler esse estado para saber se dá para adicionar, não dá ou se já é amigo
+    const [requestState, setRequestState] = useState(null);
+    const [isRequesting, setIsRequesting] = useState(false);
+    const [error, setError] = useState('');
+
+    const uidCombo = `${currentUser.uid}${props.id}`
+
+    //useEffect? para ler a db sempre e ver se mudou o estado na coleção
+    useEffect(() => {
+        return onSnapshot(
+            doc(db, 'friendRequests', uidCombo),
+            (snapshot) => {
+                setRequestState(snapshot.exists() ? snapshot.data().state : null);
+            },
+            (error) => {
+                console.log(error);
+                setError('Não foi possível verificar o estado do pedido');
+            }
+        )
+    }, [uidCombo]);
+    //não muda ent n faz diferença nas dependências mas é o
+    // correto de fazer (procurar sobre isso na documentação)
+
+    //função de render para definir a aparência do botão
+    const renderButton = () => {
+        switch(requestState) {
+            case 'pending':
+                return <p>Solicitação enviada</p>
+            case 'approved':
+                return <p>Amigos</p>
+            case null:
+            case undefined:
+            case 'rejected':
+                return <button onClick={(e) => handleClick(e)} disabled={isRequesting}>Solicitar amizade</button>
+            default:
+                return null
+        }
+    }
+
+
+    const handleClick = async (e) => {
+        e.preventDefault();
+
+        //verificar se o estado é null ou rejected para continuar, apesar de o botão só estar disponíveis nesses 2 mesmo
+        if (requestState !== null && requestState !== 'rejected') return;
+
+        //adicionar a request à coleção friendRequests
+        // objeto com {requester: currentUser.uid, requested: props.userUid, state: pending | approved | rejected}
+        try {
+            //começa a solicitação
+            setIsRequesting(true);
+            setError('');
+            await setDoc(doc(db, 'friendRequests', uidCombo), {
+                requester: currentUser.uid,
+                requested: props.id,
+                state: 'pending'
+            });
+            console.log('Solicitação feita com sucesso!')
+        } catch (error) {
+            setError('Não foi possível fazer a solicitação.')
+            console.log(error);
+        } finally {
+            setIsRequesting(false);
+        }
+    }
+
+    return(
+        <div className={'user-item'}>
+            <img src={props.photo}/>
+            <div className={'user-item-names'}>
+                <p>{props.name}</p>
+                <p>@{props.username}</p>
+            </div>
+            {renderButton()}
+        </div>
+    );
+}
+
+export default UserItem;

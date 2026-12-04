@@ -1,3 +1,14 @@
+button {
+  cursor: pointer;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: clamp(1.2rem, 3vw, 1.4rem);
+}
+
+p {
+  margin: 0;
+  font-size: clamp(1.2rem, 3vw, 1.4rem);
+}
+
 #landing-page-section {
   height: 100dvh;
   width: 100vw;
@@ -11,10 +22,6 @@
 
   .landing-page-content {
     width: min(100%, 450px);
-  }
-
-  p {
-    font-size: clamp(1.2rem, 3vw, 1.6rem);
   }
 
   h1 {
@@ -82,6 +89,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  position: relative;
 }
 
 #dashboard-listing {
@@ -97,6 +105,26 @@
   hr {
     border: 1px solid var(--color-red);
   }
+
+  .dash-list-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+
+    button {
+      background-color: transparent;
+      border: none;
+      margin: 1rem 0;
+      font-size: clamp(1.2rem, 3vw, 1.3rem);
+      color: var(--color-red);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    button:hover {
+      color: var(--color-blue);
+    }
+  }
 }
 
 #navbar {
@@ -108,10 +136,248 @@
   justify-content: space-between;
 
   button {
-    width: clamp(3rem, 10vw, 4rem);
+    width: clamp(2rem, 10vw, 3rem);
     background-color: transparent;
     border-style: none;
+
+    img {
+      width: 100%;
+    }
   }
+}
+
+#letter-view-page {
+  padding: 10vh 10vw;
+  background: radial-gradient(135.63% 98.68% at 50% 50%, var(--color-white) 27.88%, var(--color-pink) 100%) fixed;
+  display: flex;
+  justify-content: space-between;
+  gap: 4rem;
+
+  .letter-choose-addresse {
+    flex: 1;
+    min-height: calc(100dvh - 20vh);
+    padding: 5vh 5vw;
+    background-color: var(--color-white);
+    border: 1.5px solid var(--color-red);
+    border-radius: 2rem;
+  }
+
+  .letter-container {
+    flex: 1;
+    min-height: calc(100dvh - 20vh);
+    display: flex;
+
+    .letter-content {
+      width: 100%;
+      flex: 1;
+      padding: 5vh 0;
+      background-color: var(--color-white);
+      border: 1.5px solid var(--color-red);
+      border-radius: 2rem;
+
+      .bn-root, .bn-editor, .bn-suggestion-menu, .bn-suggestion-menu-item {
+        font-family: var(--font-family);
+        font-size: clamp(1rem, 2vw, 1.3rem) !important;
+      }
+    }
+
+    h1 {
+      text-align: center;
+    }
+  }
+
+  .letter-side-bar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100dvh - 20vh);
+    gap: 2rem;
+
+    .envelope-color {
+      flex: 1;
+      background-color: var(--color-white);
+      border: 1.5px solid var(--color-red);
+      border-radius: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+
+      button {
+        background-color: transparent;
+        padding: 1vh 1vw;
+        border: none;
+        width: 8vw;
+
+        img {
+          width: 100%;
+        }
+      }
+
+      button:focus {
+        background-color: #BFC8D9;
+      }
+    }
+  }
+
+  .letter-send-button {
+    background-color: var(--color-white);
+    padding: 2rem;
+    border: 1.5px solid var(--color-red);
+    border-radius: 1rem;
+
+    img {
+      width: 100%;
+    }
+  }
+}
+
+#add-friend-modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60vw;
+  height: 90vh;
+  background-color: var(--color-white);
+  border-radius: 3rem;
+  border: solid 0.2rem var(--color-red);
+  padding: clamp(1rem, 10%, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  hr {
+    width: min(100%, 600px);
+    margin-top: 15px;
+    margin-bottom: 15px;
+    border: 1px solid var(--color-red);
+    border-radius: 10rem;
+  }
+}
+
+.add-friend-modal-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  background-color: color-mix(in srgb, var(--color-red), transparent 50%);
+}
+
+#search-user-input {
+  width: min(100%, 600px);
+  padding: 0.60rem;
+  border: 1.5px solid var(--color-red);
+  border-radius: 10px;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  margin-top: 20px;
+}
+
+.users-list {
+  width: min(100%, 600px);
+}
+
+.user-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1.5px solid var(--color-red);
+
+  img {
+    width: clamp(3rem, 10vw, 4rem);
+    border: 1.5px solid var(--color-red);
+    border-radius: 100rem;
+  }
+
+  .user-item-names{
+    flex: 1;
+    padding: 0 20px;
+    text-align: left;
+  }
+
+  button {
+    background-color: var(--color-blue);
+    padding: 10px;
+    border: 1.5px solid var(--color-red);
+    color: var(--color-red);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    border-radius: 10px;
+  }
+
+  button:hover {
+    background-color: var(--color-pink);
+  }
+}
+
+.notification {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4vh 1vw;
+  border-bottom: 1.5px solid var(--color-red);
+
+  h2 {
+    font-weight: normal;
+    margin-top: 0;
+  }
+
+  p {
+    font-weight: bold;
+  }
+
+  button {
+    padding: 1vh 1vw;
+    margin: 0 1vw;
+    border-radius: 5px;
+    border: 2px solid var(--color-red);
+  }
+
+  .accept-friend {
+    background-color: var(--color-blue);
+  }
+
+  .reject-friend {
+    background-color: var(--color-pink);
+  }
+
+}
+
+.friends-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.friend-item {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.5rem;
+
+  p {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+  }
+
+  img {
+    border: 2px solid var(--color-red);
+    border-radius: 100rem;
+    width: 50%;
+  }
+
+}
+
+.close-button {
+  background-color: transparent;
+  border: none;
+  width: clamp(3rem, 10vw, 4rem);
+  padding: 0;
+  text-align: right;
 }
 
 #profile-page {
@@ -186,7 +452,7 @@
   border: 1.5px solid var(--color-red);
 }
 
-.add-friend-button {
+.new-letter-button {
   background-color: var(--color-white);
   border-radius: 100rem;
   border: 1.5px solid var(--color-red);
@@ -231,10 +497,18 @@
   .add-friend-button {
     margin-bottom: 0;
   }
+
+  .friends-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 1024px) {
   #profile-page-content {
     padding: 0 20rem;
+  }
+
+  .friends-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

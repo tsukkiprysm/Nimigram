@@ -1,24 +1,22 @@
 import {useNavigate} from "react-router-dom";
-import pfp1 from '../assets/pfp1.jpg'
+import BlankPfp from '../assets/blank_pfp.svg'
+import {useAuth} from "../contexts/AuthContext.jsx";
 
 function ProfileButton(props) {
+    const {profileLoading, userProfile} = useAuth()
 
     const navigate = useNavigate()
-
-    const userPfp = {};
-
-    const toProfile = () => {
-
-    }
 
     const handleClick = (e) => {
         navigate('/perfil');
     }
 
     return(
-        <button onClick={(e) => handleClick(e)}>
-            <img src={pfp1} alt={'Profile Picture'} className={'profile-button-nav'}/>
-        </button>
+        <>
+            {!profileLoading && <button onClick={(e) => handleClick(e)}>
+                                    <img src={userProfile.photoURL ? userProfile.photoURL : BlankPfp} alt={'Profile Picture'} className={'profile-button-nav'}/>
+                                </button>}
+        </>
     );
 }
 

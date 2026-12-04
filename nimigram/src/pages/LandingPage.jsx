@@ -3,7 +3,7 @@ import Welcome from "../components/landingPageComponents/Welcome.jsx";
 import Introduction from "../components/landingPageComponents/Introduction.jsx";
 import Login from "../components/landingPageComponents/Login.jsx";
 import CreateAccount from "../components/landingPageComponents/CreateAccount.jsx";
-import {useAuth} from "../authContext/AuthContext.jsx";
+import {useAuth} from "../contexts/AuthContext.jsx";
 import {Navigate} from "react-router-dom";
 import CompleteProfile from "../components/landingPageComponents/CompleteProfile.jsx";
 

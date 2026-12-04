@@ -1,7 +1,7 @@
 import {useRef, useState} from "react";
 import {Navigate, Link} from "react-router-dom";
 import {login} from "../../firebase/auth.js";
-import {useAuth} from "../../authContext/AuthContext.jsx";
+import {useAuth} from "../../contexts/AuthContext.jsx";
 
 export default function Login() {
     const {userLoggedIn} = useAuth();
