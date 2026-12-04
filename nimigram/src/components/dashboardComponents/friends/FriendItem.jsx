@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
-import {db} from "../../firebase/firebase.js";
+import {db} from "../../../firebase/firebase.js";
 import {doc, onSnapshot} from "firebase/firestore";
-import BlankPfp from "../../assets/blank_pfp.svg";
+import BlankPfp from "../../../assets/blank_pfp.svg";
 
 function FriendItem(props) {
     // Perfil do amigo (null se ainda não chegou ou se não existe)

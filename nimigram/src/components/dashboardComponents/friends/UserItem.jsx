@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
-import {db} from "../../firebase/firebase.js"
+import {db} from "../../../firebase/firebase.js"
 import {collection, doc, getDocs, addDoc, setDoc, onSnapshot} from "firebase/firestore";
-import {useAuth} from "../../contexts/AuthContext.jsx";
+import {useAuth} from "../../../contexts/AuthContext.jsx";
 
 function UserItem(props) {
     const {currentUser} = useAuth();

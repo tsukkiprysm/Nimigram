@@ -4,32 +4,40 @@ import React from "react";
 import { useCreateBlockNote } from "@blocknote/react";
 import { BlockNoteView } from "@blocknote/mantine";
 import "@blocknote/mantine/style.css";
-import {addDoc, collection, onSnapshot, query, where} from "firebase/firestore";
+import {addDoc, collection, onSnapshot, query, where, serverTimestamp, doc} from "firebase/firestore";
 import {db, auth} from "../firebase/firebase.js";
 import {useAuth} from "../contexts/AuthContext.jsx";
-import FriendItem from "../components/dashboardComponents/FriendItem.jsx";
+import FriendItem from "../components/dashboardComponents/friends/FriendItem.jsx";
 import Pink from "../assets/pink-env.svg"
 import Blue from "../assets/blue-env.svg"
 import White from "../assets/white-env.svg"
 import Red from "../assets/red-env.svg"
 
 
-const useServerTime = () => {
-    const [timeData, setTimeData] = useState(null);
+const getLocation = () => {
+    return new Promise((resolve) => {
+        if (!navigator.geolocation) {
+            resolve(null);
+            return;
+        }
 
-    useEffect(() => {
-        fetch('https://time.now/developer/api/ip')
-            .then(res => res.json())
-            .then(data => setTimeData(data))
-            .catch(err => console.error(err));
-    }, []);
-
-    return timeData;
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                resolve({
+                    latitude: position.coords.latitude,
+                    longitude: position.coords.longitude
+                });
+            },
+            (error) => {
+                console.log(error);
+                resolve(null);
+            },
+            {timeout: 10000}
+        );
+    });
 };
 
-
-
-function Letter() {
+function LetterPage() {
     const {currentUser} = useAuth();
 
     const editor = useCreateBlockNote();
@@ -37,11 +45,8 @@ function Letter() {
     const params = useParams();
     const mode = params.id === 'nova-carta' ? 'write' : 'view'
 
-    const time = useServerTime();
-
     const navigate = useNavigate();
 
-    const [timeData, setTimeData] = useState(null);
     const [addresse, setAddresse] = useState(null);
     const [content, setContent] = useState('');
     const [envelopeColor, setEnvelopeColor] = useState('white');
@@ -90,10 +95,25 @@ function Letter() {
         };
     }, [currentUser.uid]);
 
+    useEffect(() => {
+        if(params.id !== 'nova-carta') {
+            return onSnapshot(
+                doc(db, 'letters', params.id),
+                (snapshot) => snapshot.exists() ? setContent(snapshot.data().content) : setContent(''),
+                (error) => console.log(error)
+            );
+        }
+    }, []);
+
+    useEffect(() => {
+        if (params.id === 'nova-carta') return
+        const blocks = editor.tryParseHTMLToBlocks(content);
+        editor.replaceBlocks(editor.document, blocks);
+    }, [editor, content]);
+
     const handleChange = () => {
         const html = editor.blocksToHTMLLossy(editor.document);
         setContent(html);
-        console.log(content);
     }
 
     const sendLetter = async (e) => {
@@ -103,28 +123,32 @@ function Letter() {
 
         if (content === '' || content === null) {
             setError("Não escreveste nada.");
-            console.log(error )
+            console.log(error)
             return;
         }
 
+        setIsSending(true);
+        setError('');
+
         try {
-            setIsSending(true);
-            setError('');
+            const location = await getLocation();
+
             await addDoc(collection(db, 'letters'), {
                 sender: currentUser.uid,
                 addresse: addresse,
-                date: time,
+                date: serverTimestamp(),
+                location: location,
                 envelopeColor: envelopeColor,
                 content: content
-            })
+            });
+
+            navigate('/');
         } catch (error) {
             setError('Não foi possível enviar a carta');
             console.log(error);
         } finally {
             setIsSending(false);
         }
-
-        navigate('/');
     }
 
     const isLoading = sentFriendUids === null || receivedFriendUids === null;
@@ -173,8 +197,16 @@ function Letter() {
                     </button>
                 </div>
             </>}
+
+            {mode === 'view' && <>
+                <div className={'letter-container'}>
+                    <div className={'letter-content'}>
+                        <BlockNoteView editor={editor} theme={'light'} editable={false} data-theming-css-demo/>
+                    </div>
+                </div>
+            </>}
         </main>
     );
 }
 
-export default Letter;
+export default LetterPage;

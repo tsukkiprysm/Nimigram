@@ -2,11 +2,11 @@ import ProfileButton from "../components/ProfileButton.jsx";
 import DashboardListing from "../components/dashboardComponents/DashboardListing.jsx";
 import Navbar from "../components/Navbar.jsx";
 import {useState, ViewTransition, startTransition} from "react";
-import UserMail from "../components/dashboardComponents/UserMail.jsx";
-import UserSentMail from "../components/dashboardComponents/UserSentMail.jsx";
-import UserFriends from "../components/dashboardComponents/UserFriends.jsx";
-import NotificationList from "../components/dashboardComponents/NotificationList.jsx";
-import AddFriendModal from "../components/dashboardComponents/AddFriendModal.jsx";
+import UserMail from "../components/dashboardComponents/mail/UserMail.jsx";
+import UserSentMail from "../components/dashboardComponents/mail/UserSentMail.jsx";
+import UserFriends from "../components/dashboardComponents/friends/UserFriends.jsx";
+import NotificationList from "../components/dashboardComponents/notifications/NotificationList.jsx";
+import AddFriendModal from "../components/dashboardComponents/friends/AddFriendModal.jsx";
 import useIsMobile from "../components/useIsMobile.js";
 import {LettersProvider} from "../contexts/LettersContext.jsx";
 

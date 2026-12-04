@@ -1,10 +1,10 @@
-import Close from '../../assets/close.svg'
+import Close from '../../../assets/close.svg'
 import {useState, useEffect} from "react";
-import {db} from "../../firebase/firebase.js"
+import {db} from "../../../firebase/firebase.js"
 import {collection, doc, query, where, limit, getDocs} from "firebase/firestore";
-import {useAuth} from "../../contexts/AuthContext.jsx";
+import {useAuth} from "../../../contexts/AuthContext.jsx";
 import UserItem from "./UserItem.jsx";
-import BlankPfp from "../../assets/blank_pfp.svg";
+import BlankPfp from "../../../assets/blank_pfp.svg";
 
 //normalizar o valor já que os usernames estão todos em lowercase
 const normalizeUsername = (username) => {

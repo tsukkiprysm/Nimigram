@@ -28,7 +28,7 @@ export function LettersProvider({children}) {
         const unsubscribeSent = onSnapshot(
             sentLetters,
             (snapshot) => {
-                setSentLetterss(snapshot.docs.map((docSnap) => docSnap.data()));
+                setSentLetterss(snapshot.docs.map((docSnap) => docSnap.id));
             },
             (error) => {
                 console.log(error);
@@ -37,7 +37,7 @@ export function LettersProvider({children}) {
         const unsubscribeReceived = onSnapshot(
             receivedLetters,
             (snapshot) => {
-                setReceivedLetters(snapshot.docs.map((docSnap) => docSnap.data()));
+                setReceivedLetters(snapshot.docs.map((docSnap) => docSnap.id));
             },
             (error) => {
                 console.log(error);

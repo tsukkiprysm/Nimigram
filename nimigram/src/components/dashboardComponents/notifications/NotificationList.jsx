@@ -1,6 +1,6 @@
 import {useEffect, useState} from "react";
-import {useAuth} from "../../contexts/AuthContext.jsx";
-import {db} from "../../firebase/firebase.js";
+import {useAuth} from "../../../contexts/AuthContext.jsx";
+import {db} from "../../../firebase/firebase.js";
 import {collection, doc, getDoc, onSnapshot, query, where} from "firebase/firestore";
 import Notification from "./Notification.jsx";
 

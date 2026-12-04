@@ -14,7 +14,7 @@ function ProfileButton(props) {
     return(
         <>
             {!profileLoading && <button onClick={(e) => handleClick(e)}>
-                                    <img src={userProfile.photoURL ? userProfile.photoURL : BlankPfp} alt={'Profile Picture'} className={'profile-button-nav'}/>
+                                    <img src={userProfile.photoURL ? userProfile.photoURL : BlankPfp} alt={'Profile Picture'} className={'profile-button-nav'} referrerPolicy="no-referrer"/>
                                 </button>}
         </>
     );

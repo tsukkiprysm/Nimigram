@@ -1,0 +1,54 @@
+/* Cola isto no teu App.css */
+
+/* Paleta base (branca). É também a de reserva: uma cor desconhecida cai aqui. */
+.envelope {
+    --env-back: #E2E2E2;
+    --env-paper: #FFFFFF;
+    --env-front: #EFEFEF;
+    --env-flap: #F8F8F8;
+    --env-line: #6A0E01;   /* o contorno é igual em todas as cores */
+
+    display: block;
+    width: 100%;           /* o tamanho vem do contentor; a altura segue o viewBox */
+    height: auto;
+}
+
+/* Cada parte do desenho vai buscar a cor às variáveis */
+.envelope .env-back  { fill: var(--env-back); }
+.envelope .env-paper { fill: var(--env-paper); }
+.envelope .env-front { fill: var(--env-front); }
+.envelope .env-flap  { fill: var(--env-flap); }
+.envelope .env-line  { fill: none; stroke: var(--env-line); }
+
+/* Uma cor = uma paleta. Só mudam as variáveis. */
+
+/* A rosa vem do teu SVG original */
+.envelope-pink {
+    --env-back: #E4B1B2;
+    --env-front: #F2C0C1;
+    --env-flap: #F9D4D5;
+}
+
+/* Valores de partida: troca pelos que estão nos teus ficheiros blue-env.svg, white-env.svg e red-env.svg */
+.envelope-blue {
+    --env-back: #AEC9E7;
+    --env-front: #BED7F4;
+    --env-flap: #D2E5FB;
+}
+
+.envelope-white {
+    --env-back: #E2E2E2;
+    --env-front: #EFEFEF;
+    --env-flap: #F8F8F8;
+}
+
+.envelope-red {
+    --env-back: #631409;
+    --env-front: #981D0C;
+    --env-flap: #D22911;
+}
+
+/* Exemplo opcional: a aba levanta-se um pouco ao passar o rato num item da lista */
+.letter-display:hover .envelope .env-flap {
+    filter: brightness(1.05);
+}
