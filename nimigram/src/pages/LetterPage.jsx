@@ -8,6 +8,7 @@ import {addDoc, collection, onSnapshot, query, where, serverTimestamp, doc} from
 import {db, auth} from "../firebase/firebase.js";
 import {useAuth} from "../contexts/AuthContext.jsx";
 import FriendItem from "../components/dashboardComponents/friends/FriendItem.jsx";
+import {useFriendRequests} from "../contexts/FriendRequestsContext.jsx";
 import Pink from "../assets/pink-env.svg"
 import Blue from "../assets/blue-env.svg"
 import White from "../assets/white-env.svg"
@@ -39,6 +40,7 @@ const getLocation = () => {
 
 function LetterPage() {
     const {currentUser} = useAuth();
+    const {friends, friendsLoading, requestError} = useFriendRequests();
 
     const editor = useCreateBlockNote();
 
@@ -50,50 +52,8 @@ function LetterPage() {
     const [addresse, setAddresse] = useState(null);
     const [content, setContent] = useState('');
     const [envelopeColor, setEnvelopeColor] = useState('white');
-    const [sentFriendUids, setSentFriendUids] = useState(null);
-    const [receivedFriendUids, setReceivedFriendUids] = useState(null);
     const [isSending, setIsSending] = useState(false);
     const [error, setError] = useState('');
-
-    useEffect(() => {
-        const requestsRef = collection(db, 'friendRequests');
-
-        // Duas igualdades em campos diferentes não precisam de índice composto
-        const sentQuery = query(requestsRef,
-            where('requester', '==', currentUser.uid),
-            where('state', '==', 'approved'));
-
-        const receivedQuery = query(requestsRef,
-            where('requested', '==', currentUser.uid),
-            where('state', '==', 'approved'));
-
-        const handleError = (error) => {
-            console.log(error);
-            setError('Não foi possível carregar os amigos.');
-        }
-
-        const unsubscribeSent = onSnapshot(
-            sentQuery,
-            (snapshot) => {
-                setSentFriendUids(snapshot.docs.map((docSnap) => docSnap.data().requested));
-            },
-            handleError
-        );
-
-        const unsubscribeReceived = onSnapshot(
-            receivedQuery,
-            (snapshot) => {
-                setReceivedFriendUids(snapshot.docs.map((docSnap) => docSnap.data().requester));
-            },
-            handleError
-        );
-
-        // São dois ouvintes, por isso a limpeza cancela os dois
-        return () => {
-            unsubscribeSent();
-            unsubscribeReceived();
-        };
-    }, [currentUser.uid]);
 
     useEffect(() => {
         if(params.id !== 'nova-carta') {
@@ -151,20 +111,14 @@ function LetterPage() {
         }
     }
 
-    const isLoading = sentFriendUids === null || receivedFriendUids === null;
-
-    const friendUids = [...new Set([...(sentFriendUids ?? []), ...(receivedFriendUids ?? [])])];
-
     return(
         <main id={'letter-view-page'}>
             {!addresse && mode === 'write' && <>
                 <div className={'letter-choose-addresse'}>
                     <div className={'friends-grid'}>
-                        {friendUids.map((friendUid) => (
-                            <button key={friendUid} onClick={() => {
-                                setAddresse(friendUid);
-                            }}>
-                                <FriendItem friendUid={friendUid}/>
+                        {friends.map((friend) => (
+                            <button key={friend} onClick={() => setAddresse(friend)}>
+                                <FriendItem friendUid={friend}/>
                             </button>
                         ))}
                     </div>

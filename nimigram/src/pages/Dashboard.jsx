@@ -9,6 +9,7 @@ import NotificationList from "../components/dashboardComponents/notifications/No
 import AddFriendModal from "../components/dashboardComponents/friends/AddFriendModal.jsx";
 import useIsMobile from "../components/useIsMobile.js";
 import {LettersProvider} from "../contexts/LettersContext.jsx";
+import {FriendRequestsProvider} from "../contexts/FriendRequestsContext.jsx";
 
 
 export default function Dashboard() {
@@ -51,13 +52,15 @@ export default function Dashboard() {
                 <ProfileButton/>
             </div>}
             <ViewTransition>
-                <LettersProvider>
-                    <DashboardListing
-                        list={list}
-                        listName={listName}
-                        addFriendModal={isAddModalOpen}
-                        setAddFriendModal={setIsAddModalOpen}/>
-                </LettersProvider>
+                <FriendRequestsProvider>
+                    <LettersProvider>
+                        <DashboardListing
+                            list={list}
+                            listName={listName}
+                            addFriendModal={isAddModalOpen}
+                            setAddFriendModal={setIsAddModalOpen}/>
+                    </LettersProvider>
+                </FriendRequestsProvider>
             </ViewTransition>
             <Navbar
                 mail={handleChangeToUserMail}

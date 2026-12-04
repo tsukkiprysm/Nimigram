@@ -1,12 +1,12 @@
 button {
   cursor: pointer;
   font-family: Georgia, 'Times New Roman', Times, serif;
-  font-size: clamp(1.2rem, 3vw, 1.4rem);
+  font-size: clamp(1rem, 3vw, 1.2rem);
 }
 
 p {
   margin: 0;
-  font-size: clamp(1.2rem, 3vw, 1.4rem);
+  font-size: clamp(1rem, 3vw, 1.2rem);
 }
 
 #landing-page-section {
@@ -136,7 +136,7 @@ p {
   justify-content: space-between;
 
   button {
-    width: clamp(2rem, 10vw, 3rem);
+    width: clamp(3.2rem, 10vw, 3.6rem);
     background-color: transparent;
     border-style: none;
 
@@ -258,7 +258,7 @@ p {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 60vw;
+  width: 90vw;
   height: 90vh;
   background-color: var(--color-white);
   border-radius: 3rem;
@@ -410,6 +410,7 @@ p {
   display: flex;
   flex-direction: column;
   position: relative;
+  align-items: center;
 
   #profile-page-content {
     flex: 1;
@@ -417,9 +418,10 @@ p {
     flex-direction: column;
     justify-content: center;
     text-align: center;
+    width: min(100%, 400px);
 
     img {
-      width: clamp(13rem, 20vw, 16rem);
+      width: clamp(10rem, 20vw, 12rem);
       border-radius: 100%;
       border: 2px solid var(--color-red);
       margin: 0 auto 1rem auto;
@@ -427,12 +429,12 @@ p {
 
     h1 {
       font-weight: normal;
+      font-size: clamp(1.2rem, 2vw, 1.5rem);
       margin: 0;
     }
 
     p {
       margin: 0 0 1rem 0;
-      font-size: clamp(1.20rem, 2vw, 1.40rem);
     }
 
     hr {
@@ -449,6 +451,12 @@ p {
       border-radius: 8px;
       font-family: Georgia, 'Times New Roman', Times, serif;
     }
+  }
+
+  .back-arrow {
+    position: absolute;
+    left: 6vw;
+    top: 6vh;
   }
 }
 
@@ -512,10 +520,6 @@ p {
     padding: 6vh 6vw;
   }
 
-  #profile-page-content {
-    padding: 0 clamp(4rem, 10%, 20rem);
-  }
-
   .add-friend-button {
     margin-bottom: 0;
   }
@@ -527,13 +531,14 @@ p {
   .letters-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+
+  #add-friend-modal {
+    width: 60vw;
+  }
+
 }
 
 @media (min-width: 1024px) {
-  #profile-page-content {
-    padding: 0 20rem;
-  }
-
   .friends-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }

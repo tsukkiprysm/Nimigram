@@ -13,7 +13,7 @@ function ProfilePage(user) {
         <>
             {!userLoggedIn && <Navigate to={'/'}></Navigate>}
             <section id={'profile-page'}>
-                <div style={{position: 'absolute'}}>
+                <div className={'back-arrow'}>
                     <Link to={'/dashboard'}>
                         <img src={arrowBack} alt={'Go back'}/>
                     </Link>

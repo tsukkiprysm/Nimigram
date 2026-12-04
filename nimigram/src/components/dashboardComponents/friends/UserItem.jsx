@@ -12,6 +12,7 @@ function UserItem(props) {
     const [error, setError] = useState('');
 
     const uidCombo = `${currentUser.uid}${props.id}`
+    const reverseUidCombo = `${props.id}${currentUser.uid}`
 
     //useEffect? para ler a db sempre e ver se mudou o estado na coleção
     useEffect(() => {
@@ -29,15 +30,28 @@ function UserItem(props) {
     //não muda ent n faz diferença nas dependências mas é o
     // correto de fazer (procurar sobre isso na documentação)
 
+    //pra verificar os que foram enviados ao user e não apenas os que o user enviou
+    useEffect(() => {
+        return onSnapshot(
+            doc(db, 'friendRequests', reverseUidCombo),
+            (snapshot) => {
+                setRequestState(snapshot.exists() ? snapshot.data().state : null);
+            },
+            (error) => {
+                console.log(error);
+                setError('Não foi possível verificar o estado do pedido');
+            }
+        )
+    }, [reverseUidCombo]);
+
     //função de render para definir a aparência do botão
     const renderButton = () => {
         switch(requestState) {
             case 'pending':
                 return <p>Solicitação enviada</p>
             case 'approved':
-                return <p>Amigos</p>
+                return <p style={{padding: '0 1rem'}}>Amigos</p>
             case null:
-            case undefined:
             case 'rejected':
                 return <button onClick={(e) => handleClick(e)} disabled={isRequesting}>Solicitar amizade</button>
             default:
