@@ -1,8 +1,11 @@
 import FriendItem from "./FriendItem.jsx";
 import {useFriendRequests} from "../../../contexts/FriendRequestsContext.jsx";
+import {useNavigate} from "react-router-dom";
 
 function UserFriends(){
     const {friends, friendsLoading, requestError} = useFriendRequests();
+
+    const navigate = useNavigate();
 
     return(
         <div>
@@ -13,9 +16,12 @@ function UserFriends(){
             {!friendsLoading && !requestError && friends.length === 0 && <p>Ainda não tens amigos.</p>}
 
             <div className={'friends-grid'}>
-                {friends.map((friend) => (
-                    <FriendItem key={friend} friend={friend}/>
-                ))}
+                {!friendsLoading && friends.map((friend) => {
+                    const goToProfile = () => navigate(`/perfil/${friend}`)
+                    return (
+                        <FriendItem key={friend} friend={friend} onclick={goToProfile}/>
+                    );
+                })}
             </div>
         </div>
     );

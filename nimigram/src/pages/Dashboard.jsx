@@ -52,15 +52,13 @@ export default function Dashboard() {
                 <ProfileButton/>
             </div>}
             <ViewTransition>
-                <FriendRequestsProvider>
-                    <LettersProvider>
-                        <DashboardListing
-                            list={list}
-                            listName={listName}
-                            addFriendModal={isAddModalOpen}
-                            setAddFriendModal={setIsAddModalOpen}/>
-                    </LettersProvider>
-                </FriendRequestsProvider>
+                <LettersProvider>
+                    <DashboardListing
+                        list={list}
+                        listName={listName}
+                        addFriendModal={isAddModalOpen}
+                        setAddFriendModal={setIsAddModalOpen}/>
+                </LettersProvider>
             </ViewTransition>
             <Navbar
                 mail={handleChangeToUserMail}

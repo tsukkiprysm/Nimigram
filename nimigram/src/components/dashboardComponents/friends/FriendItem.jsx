@@ -2,6 +2,7 @@ import {useEffect, useState} from "react";
 import {db} from "../../../firebase/firebase.js";
 import {doc, onSnapshot} from "firebase/firestore";
 import BlankPfp from "../../../assets/blank_pfp.svg";
+import {useNavigate, Link} from "react-router-dom";
 
 function FriendItem(props) {
     // Perfil do amigo (null se ainda não chegou ou se não existe)
@@ -10,7 +11,7 @@ function FriendItem(props) {
 
     useEffect(() => {
         return onSnapshot(
-            doc(db, 'users', props.friendUid),
+            doc(db, 'users', props.friend),
             (snapshot) => {
                 setFriend(snapshot.exists() ? snapshot.data() : null);
                 setIsLoading(false);
@@ -21,7 +22,7 @@ function FriendItem(props) {
                 setIsLoading(false);
             }
         );
-    }, [props.friendUid]);
+    }, [props.friend]);
 
     if (isLoading) {
         return(
@@ -37,7 +38,9 @@ function FriendItem(props) {
     return(
         <div className={'friend-item'}>
             {/* O no-referrer evita que as fotos do Google falhem a carregar */}
-            <img src={photo} alt={`Foto de ${name}`} referrerPolicy={'no-referrer'}/>
+            <button onClick={props.onclick}>
+                <img src={photo} alt={`Foto de ${name}`} referrerPolicy={'no-referrer'}/>
+            </button>
             <p>{name}</p>
             {friend && <p>@{friend.username}</p>}
         </div>

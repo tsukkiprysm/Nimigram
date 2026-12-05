@@ -4,8 +4,8 @@ import React from "react";
 import { useCreateBlockNote } from "@blocknote/react";
 import { BlockNoteView } from "@blocknote/mantine";
 import "@blocknote/mantine/style.css";
-import {addDoc, collection, onSnapshot, query, where, serverTimestamp, doc} from "firebase/firestore";
-import {db, auth} from "../firebase/firebase.js";
+import {addDoc, collection, onSnapshot, serverTimestamp, doc} from "firebase/firestore";
+import {db} from "../firebase/firebase.js";
 import {useAuth} from "../contexts/AuthContext.jsx";
 import FriendItem from "../components/dashboardComponents/friends/FriendItem.jsx";
 import {useFriendRequests} from "../contexts/FriendRequestsContext.jsx";
@@ -13,6 +13,7 @@ import Pink from "../assets/pink-env.svg"
 import Blue from "../assets/blue-env.svg"
 import White from "../assets/white-env.svg"
 import Red from "../assets/red-env.svg"
+import {getContentImageUrl, uploadImage, validateImageFile} from "../services/cloudinary.jsx";
 
 
 const getLocation = () => {
@@ -38,11 +39,57 @@ const getLocation = () => {
     });
 };
 
+async function getLocationName(lat, lon) {
+
+    const urlNames = new URL("https://nominatim.openstreetmap.org/reverse");
+    urlNames.search = new URLSearchParams({
+        lat,
+        lon,
+        format: "jsonv2", //resposta em json
+        addressdetails: 1,
+        zoom: 12, // nível freguesia
+    });
+
+    //As diretrizes da API pedem uma identificação de quem está a usa-la (nome da APP + email)
+    const resp = await fetch(urlNames, {
+        headers: { "User-Agent": "Nimigram graziella.mc@ua.pt" },
+    });
+
+    //se o servidor devolver algum erro, é lançado um erro
+    if (!resp.ok) throw new Error(`Erro ${resp.status}`);
+
+    //Tansforma a resposta json num objeto
+    const data = await resp.json();
+
+    //guarda o valor da morada numa variavel
+    const morada = data.address || {};
+
+    //Como eu só quero o nome da freguesia, tenho de criar uma lista de prioridade onde separo os resultados por níveis, esta lista devolve o primeiro valor que existir
+    return (
+        morada.suburb ||
+        morada.village ||
+        morada.neighbourhood ||
+        morada.city_district ||
+        morada.city ||
+        morada.municipality ||
+        data.name ||
+        data.display_name
+    );
+}
+
+const uploadFile = async (file) => {
+    const problem = validateImageFile(file);
+    if (problem) throw new Error(problem);
+
+    const url = await uploadImage(file);
+    return getContentImageUrl(url);
+}
+
 function LetterPage() {
     const {currentUser} = useAuth();
     const {friends, friendsLoading, requestError} = useFriendRequests();
 
-    const editor = useCreateBlockNote();
+    const editor = useCreateBlockNote({uploadFile});
 
     const params = useParams();
     const mode = params.id === 'nova-carta' ? 'write' : 'view'
@@ -55,21 +102,36 @@ function LetterPage() {
     const [isSending, setIsSending] = useState(false);
     const [error, setError] = useState('');
 
+    //Local, data e hora para mostrar na carta que está sendo visualizada
+    const [time, setTime] = useState(null);
+    const [location, setLocation] = useState(null);
+
     useEffect(() => {
         if(params.id !== 'nova-carta') {
+            setAddresse(null);
             return onSnapshot(
                 doc(db, 'letters', params.id),
-                (snapshot) => snapshot.exists() ? setContent(snapshot.data().content) : setContent(''),
+                (snapshot) => {
+                    if (snapshot.exists()) {
+                        setContent(snapshot.data().content);
+                        setTime(snapshot.data().date.toDate().toLocaleString());
+                        const lat = snapshot.data().location.latitude;
+                        const lon = snapshot.data().location.longitude
+                        setLocation(getLocationName(lat, lon));
+                    } else {
+                        setContent('');
+                    }
+                },
                 (error) => console.log(error)
             );
         }
-    }, []);
+    }, [params.id]);
 
     useEffect(() => {
         if (params.id === 'nova-carta') return
         const blocks = editor.tryParseHTMLToBlocks(content);
         editor.replaceBlocks(editor.document, blocks);
-    }, [editor, content]);
+    }, [params.id, editor, content]);
 
     const handleChange = () => {
         const html = editor.blocksToHTMLLossy(editor.document);
@@ -111,16 +173,21 @@ function LetterPage() {
         }
     }
 
+
+
     return(
         <main id={'letter-view-page'}>
             {!addresse && mode === 'write' && <>
                 <div className={'letter-choose-addresse'}>
                     <div className={'friends-grid'}>
-                        {friends.map((friend) => (
-                            <button key={friend} onClick={() => setAddresse(friend)}>
-                                <FriendItem friendUid={friend}/>
-                            </button>
-                        ))}
+                        {!friendsLoading && friends.map((friend) => {
+                            const chooseAddresse = () => setAddresse(friend);
+                            return (
+                                <FriendItem key={friend}
+                                            friend={friend}
+                                            onclick={chooseAddresse}/>
+                            );
+                        })}
                     </div>
                 </div>
             </>}
@@ -155,6 +222,10 @@ function LetterPage() {
             {mode === 'view' && <>
                 <div className={'letter-container'}>
                     <div className={'letter-content'}>
+                        <div className={'letter-info'}>
+                            <p>{time}</p>
+                            <p>{location}</p>
+                        </div>
                         <BlockNoteView editor={editor} theme={'light'} editable={false} data-theming-css-demo/>
                     </div>
                 </div>

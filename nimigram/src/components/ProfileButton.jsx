@@ -3,12 +3,12 @@ import BlankPfp from '../assets/blank_pfp.svg'
 import {useAuth} from "../contexts/AuthContext.jsx";
 
 function ProfileButton(props) {
-    const {profileLoading, userProfile} = useAuth()
+    const {profileLoading, userProfile, currentUser} = useAuth()
 
     const navigate = useNavigate()
 
     const handleClick = (e) => {
-        navigate('/perfil');
+        navigate(`/perfil/${currentUser.uid}`);
     }
 
     return(

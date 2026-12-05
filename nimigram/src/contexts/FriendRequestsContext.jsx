@@ -3,7 +3,7 @@ import {collection, doc, onSnapshot, query, where} from "firebase/firestore";
 import {db} from "../firebase/firebase.js";
 import {useAuth} from "./AuthContext.jsx";
 
-const FriendRequestContext = useContext();
+const FriendRequestContext = createContext();
 
 export function useFriendRequests() {
     return useContext(FriendRequestContext);
@@ -12,9 +12,9 @@ export function useFriendRequests() {
 export function FriendRequestsProvider({children}) {
     const {currentUser} = useAuth();
 
-    const [sentFriends, setSentFriends] = useState([]);
-    const [receivedFriends, setReceivedFriends] = useState([]);
-    const [pendingRequests, setPendingRequests] = useState([]);
+    const [sentFriends, setSentFriends] = useState(null);
+    const [receivedFriends, setReceivedFriends] = useState(null);
+    const [pendingRequests, setPendingRequests] = useState(null);
     const [requestError, setRequestError] = useState('');
 
     useEffect(() => {
