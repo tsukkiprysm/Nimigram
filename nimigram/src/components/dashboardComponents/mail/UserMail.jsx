@@ -10,7 +10,7 @@ function UserMail(){
     }, []);
 
     return(
-        <div>
+        <div style={{overflow: 'auto'}}>
             {lettersLoading && <p>Carregando cartas...</p>}
 
             <div className={'letters-grid'}>

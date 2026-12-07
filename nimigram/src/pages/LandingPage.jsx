@@ -50,7 +50,7 @@ function LandingPage() {
     return(
         <>
             {/*Manda o utilizador para o dashboard caso já esteja logado e tenha perfil*/}
-            {userLoggedIn && !userProfile && <p>Carregando...</p>}
+            {/*userLoggedIn && !userProfile && <p>Carregando...</p>*/}
             {userLoggedIn && userProfile && (<Navigate to={'/dashboard'} replace={true}/>)}
             <section id={'landing-page-section'}>
                 {renderContent()}

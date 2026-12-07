@@ -9,7 +9,7 @@ function NotificationList(){
     const {pendingRequests, requestsLoading, requestError} = useFriendRequests();
 
     return(
-        <>
+        <div style={{overflow: 'auto'}}>
             {requestsLoading && <p>A carregar...</p>}
 
             {requestError && <p className={'form-error'}>{requestError}</p>}
@@ -23,7 +23,7 @@ function NotificationList(){
                     id={notification.id}
                     requesterUid={notification.requester}/>
             ))}
-        </>
+        </div>
     );
 }
 

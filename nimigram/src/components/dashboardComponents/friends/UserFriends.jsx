@@ -8,7 +8,7 @@ function UserFriends(){
     const navigate = useNavigate();
 
     return(
-        <div>
+        <div style={{overflow: 'auto'}}>
             {friendsLoading && !requestError && <p>A carregar...</p>}
 
             {requestError && <p className={'form-error'}>{requestError}</p>}
