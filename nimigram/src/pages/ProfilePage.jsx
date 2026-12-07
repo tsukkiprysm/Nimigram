@@ -1,18 +1,24 @@
 import arrowBack from "../assets/arrow_back.svg"
-import {Link, Navigate, useParams} from "react-router-dom";
+import {Link, Navigate, useParams, useNavigate} from "react-router-dom";
 import {useAuth} from "../contexts/AuthContext.jsx";
 import {logout} from "../firebase/auth.js";
 import BlankPfp from "../assets/blank_pfp.svg"
 import {useEffect, useState, useRef} from "react";
-import {doc, onSnapshot, updateDoc} from "firebase/firestore";
+import {doc, onSnapshot, setDoc, updateDoc, deleteDoc} from "firebase/firestore";
 import {updateProfile} from "firebase/auth";
 import {auth, db} from "../firebase/firebase.js";
 import {getAvatarUrl, uploadImage, validateImageFile} from "../services/cloudinary.jsx";
+import {useFriendRequests} from "../contexts/FriendRequestsContext.jsx";
 
 function ProfilePage() {
     const {userLoggedIn, userProfile, currentUser} = useAuth();
+    const {friends} = useFriendRequests();
 
     const param = useParams();
+
+    const navigate = useNavigate();
+
+    const uid = currentUser ? currentUser.uid : null;
 
     const [profile, setProfile] = useState(null);
 
@@ -21,6 +27,9 @@ function ProfilePage() {
     const [photoFile, setPhotoFile] = useState(null);       // ficheiro escolhido (ainda não enviado)
     const [photoPreview, setPhotoPreview] = useState(null); // URL local só para pré-visualizar
     const [isSaving, setIsSaving] = useState(false);
+    const [isRequesting, setIsRequesting] = useState(false);
+    const [isFriend, setIsFriend] = useState(false);
+    const [isUrlCopied, setIsUrlCopied] = useState(false);
     const [error, setError] = useState('');
 
     const fileInputRef = useRef(null);
@@ -28,7 +37,8 @@ function ProfilePage() {
     useEffect(() => {
         setProfile(null);
         setEdit(false);
-        if (param.useruid === currentUser.uid) return;
+        if (!uid || param.useruid === uid) return;
+        setIsFriend(friends.includes(param.useruid));
         return onSnapshot(
             doc(db, 'users', param.useruid),
             (snapshot) => {
@@ -38,7 +48,7 @@ function ProfilePage() {
                 console.log(error);
             }
         );
-    }, [param.useruid, currentUser.uid]);
+    }, [param.useruid, uid, friends]);
 
     //preview da foto
     useEffect(() => {
@@ -54,6 +64,27 @@ function ProfilePage() {
             URL.revokeObjectURL(previewUrl);
         };
     }, [photoFile]);
+
+
+
+    const copyProfileUrl = async () => {
+        setIsUrlCopied(false);
+        try {
+            await navigator.clipboard.writeText(window.location.href);
+            setIsUrlCopied(true);
+        } catch (error) {
+            console.log(error);
+        } finally {
+            setTimeout(() => {
+                setIsUrlCopied(false);
+            }, 5000)
+        }
+    }
+
+    const handleLogout = async () => {
+        await logout();
+        navigate('/', {replace: true});
+    };
 
     const startEdit = () => {
         setNewBio(userProfile && userProfile.bio ? userProfile.bio : '');
@@ -121,7 +152,7 @@ function ProfilePage() {
             // 2. Guarda no Firestore (é daqui que a app lê o perfil)
             //O que isso significa?
             if (Object.keys(changes).length > 0) {
-                await updateDoc(doc(db, 'users', currentUser.uid), changes);
+                await updateDoc(doc(db, 'users', uid), changes);
             }
 
             // 3. Atualiza também a foto no Authentication. Usa-se o auth.currentUser (o utilizador real do Firebase),
@@ -145,11 +176,69 @@ function ProfilePage() {
         }
     };
 
+    const uidCombo = `${uid}${param.useruid}`
+    const reverseUidCombo = `${param.useruid}${uid}`
+
+    const handleRequest = async (e) => {
+        e.preventDefault();
+
+        //não é possível mas idk
+        if (param.useruid === uid) return;
+
+        //verificar se o estado é null ou rejected para continuar, apesar de o botão só estar disponíveis nesses 2 mesmo
+        //if (requestState !== null && requestState !== 'rejected') return;
+
+        //adicionar a request à coleção friendRequests
+        // objeto com {requester: currentUser.uid, requested: props.userUid, state: pending | approved | rejected}
+        try {
+            //começa a solicitação
+            setIsRequesting(true);
+            setError('');
+            await setDoc(doc(db, 'friendRequests', uidCombo), {
+                requester: uid,
+                requested: param.useruid,
+                state: 'pending'
+            });
+            console.log('Solicitação feita com sucesso!')
+        } catch (error) {
+            setError('Não foi possível fazer a solicitação.')
+            console.log(error);
+        } finally {
+            setIsRequesting(false);
+        }
+    }
+
+    const handleRemove = async (e) => {
+        e.preventDefault();
+
+        //não é possível mas idk
+        if (param.useruid === uid) return;
+
+        //verificar se o estado é null ou rejected para continuar, apesar de o botão só estar disponíveis nesses 2 mesmo
+        //if (requestState !== null && requestState !== 'rejected') return;
+
+        //adicionar a request à coleção friendRequests
+        // objeto com {requester: currentUser.uid, requested: props.userUid, state: pending | approved | rejected}
+        try {
+            //começa a solicitação
+            setIsRequesting(true);
+            setError('');
+            await deleteDoc(doc(db, 'friendRequests', uidCombo));
+            await deleteDoc(doc(db, 'friendRequests', reverseUidCombo));
+            console.log('Amigo removido')
+        } catch (error) {
+            setError('Não foi possível remover o amigo')
+            console.log(error);
+        } finally {
+            setIsRequesting(false);
+        }
+    }
+
     return(
         <>
             {!userLoggedIn && <Navigate to={'/'}></Navigate>}
 
-            {param.useruid === currentUser.uid && edit === false && <>
+            {param.useruid === uid && edit === false && <>
                 <section id={'profile-page'}>
                     <div className={'back-arrow'}>
                         <Link to={'/dashboard'}>
@@ -163,13 +252,13 @@ function ProfilePage() {
                         <p>{userProfile && userProfile.bio}</p>
                         <hr></hr>
                         <button onClick={startEdit}>Editar perfil</button>
-                        <button>Compartilhar perfil</button>
-                        <button onClick={logout}>Sair</button>
+                        <button onClick={copyProfileUrl}>{isUrlCopied ? 'Perfil copiado com sucesso!' : 'Compartilhar perfil'}</button>
+                        <button onClick={handleLogout}>Sair</button>
                     </div>
                 </section>
             </>}
 
-            {profile && <>
+            {profile && isFriend && <>
                 <section id={'profile-page'}>
                     <div className={'back-arrow'}>
                         <Link to={'/dashboard'}>
@@ -182,13 +271,33 @@ function ProfilePage() {
                         <p>{profile.username}</p>
                         <p>{profile.bio}</p>
                         <hr></hr>
-                        <button>Compartilhar perfil</button>
-                        <button>Remover amigo</button>
+                        <button onClick={copyProfileUrl}>{isUrlCopied ? 'Perfil copiado com sucesso!' : 'Compartilhar perfil'}</button>
+                        <button onClick={handleRemove} disabled={isRequesting}>Remover amigo</button>
                     </div>
                 </section>
             </>}
 
-            {param.useruid === currentUser.uid && edit === true && <>
+            {profile && !isFriend && <>
+                <section id={'profile-page'}>
+                    <div className={'back-arrow'}>
+                        <Link to={'/dashboard'}>
+                            <img src={arrowBack} alt={'Go back'}/>
+                        </Link>
+                    </div>
+                    <div id={'profile-page-content'}>
+                        <img src={profile.photoURL ? profile.photoURL : BlankPfp} alt={'Profile Picture'}/>
+                        <h1>{profile.name}</h1>
+                        <p>{profile.username}</p>
+                        <p>{profile.bio}</p>
+                        <hr></hr>
+                        <button onClick={copyProfileUrl}>{isUrlCopied ? 'Perfil copiado com sucesso!' : 'Compartilhar perfil'}</button>
+                        {/*Preciso fazer com que o botão mude*/}
+                        <button onClick={handleRequest} disabled={isRequesting}>Adicionar amigo</button>
+                    </div>
+                </section>
+            </>}
+
+            {param.useruid === uid && edit === true && <>
                 <section id={'profile-page'}>
                     <div className={'back-arrow'}>
                         <Link to={'/dashboard'}>

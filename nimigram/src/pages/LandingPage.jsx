@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {startTransition, useState, ViewTransition} from "react";
 import Welcome from "../components/landingPageComponents/Welcome.jsx";
 import Introduction from "../components/landingPageComponents/Introduction.jsx";
 import Login from "../components/landingPageComponents/Login.jsx";
@@ -25,15 +25,23 @@ function LandingPage() {
 
         switch (content) {
             case 'welcome':
-                return <Welcome intro={() => setContent('introduction')}/>
+                return <ViewTransition key={content} enter="slide-in" exit="slide-out" default="none">
+                    <Welcome intro={() => startTransition(() => setContent('introduction'))}/>
+                </ViewTransition>
             case 'introduction':
-                return <Introduction
-                            login={() => setContent('login')}
-                            create={() => setContent('create')}/>
+                return <ViewTransition key={content} enter="slide-in" exit="slide-out" default="none">
+                    <Introduction
+                        login={() => startTransition(() => setContent('login'))}
+                        create={() => startTransition(() => setContent('create'))}/>
+                </ViewTransition>
             case 'login':
-                return <Login/>
+                return <ViewTransition key={content} enter="slide-in" exit="slide-out" default="none">
+                    <Login/>
+                </ViewTransition>
             case 'create':
-                return <CreateAccount/>
+                return <ViewTransition key={content} enter="slide-in" exit="slide-out" default="none">
+                    <CreateAccount/>
+                </ViewTransition>
             default:
                 return null;
         }
@@ -42,6 +50,7 @@ function LandingPage() {
     return(
         <>
             {/*Manda o utilizador para o dashboard caso já esteja logado e tenha perfil*/}
+            {userLoggedIn && !userProfile && <p>Carregando...</p>}
             {userLoggedIn && userProfile && (<Navigate to={'/dashboard'} replace={true}/>)}
             <section id={'landing-page-section'}>
                 {renderContent()}

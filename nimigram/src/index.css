@@ -10,8 +10,13 @@
     --font-family: Georgia, 'Times New Roman', Times, serif;
 }
 
-body {
+body, button, input, p {
     margin: 0;
     font-family: var(--font-family);
     color: var(--color-text);
+    font-size: clamp(1rem, 3vw, 1.2rem);
+}
+
+button {
+    cursor: pointer;
 }

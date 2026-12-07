@@ -60,7 +60,7 @@ function LetterItem(props) {
                 <Envelope color={letterData === null ? 'white' : letterData.envelopeColor}/>
             </button>
             <p>{name}</p>
-            <p>{letterData === null ? '' : letterData.date.toDate().toLocaleString()}</p>
+            <p>{letterData === null ? '' : letterData.date.toDate().toLocaleDateString()}</p>
         </div>
     );
 }

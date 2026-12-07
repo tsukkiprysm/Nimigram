@@ -1,13 +1,17 @@
-button {
-  cursor: pointer;
-  font-family: Georgia, 'Times New Roman', Times, serif;
-  font-size: clamp(1rem, 3vw, 1.2rem);
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes moveUp {
+  from { transform: translateY(70px); }
+  to   { transform: translateY(0); }
 }
 
-p {
-  margin: 0;
-  font-size: clamp(1rem, 3vw, 1.2rem);
-}
+@keyframes slide-in  { from { opacity: 0; } }
+@keyframes slide-out { to   { opacity: 0; } }
+
+::view-transition-new(.slide-in)  { animation: slide-in 500ms ease-out 1000ms both; }
+::view-transition-old(.slide-out) { animation: slide-out 500ms ease-in both; }
 
 #landing-page-section {
   height: 100dvh;
@@ -31,26 +35,63 @@ p {
     margin-bottom: clamp(1.5rem, 3vh, 2.5rem);
   }
 
-  button {
+  button:hover {
     background-color: var(--color-blue);
-    padding: 0.55rem 1.75rem;
-    border-radius: 0.50rem;
-    border-color: var(--color-red);
-    border-style: solid;
-    transition: ease-out 300ms;
-    font-family: Georgia, 'Times New Roman', Times, serif;
-    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    color: var(--color-text);
+    border-color: var(--color-white);
   }
 
-  button:hover {
-    background-color: var(--color-white);
+  .intro-text {
+    margin-bottom: 2rem;
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    animation: moveUp 1.5s ease-out 1s both;
   }
 
   .intro-buttons-container {
     display: flex;
     flex-direction: column;
     gap: 0.60rem;
+    animation: fadeIn 1s ease-out 1.5s both;
+    padding: 0 20%;
   }
+
+  .create-account-button {
+    background-color: var(--color-white);
+    padding: 0.55rem 1.75rem;
+    border-radius: 0.50rem;
+    border-color: var(--color-red);
+    border-style: solid;
+    transition: ease-out 300ms;
+  }
+
+  .intro-buttons-divider {
+    border: 1.5px solid var(--color-red);
+    width: 100%;
+  }
+
+  .google-button {
+    background-color: var(--color-white);
+    padding: 0.55rem 1.75rem;
+    border-radius: 0.50rem;
+    border-color: var(--color-red);
+    border-style: solid;
+    transition: ease-out 300ms;
+
+    img {
+      width: 30%;
+      transform: translateY(6px);
+    }
+  }
+}
+
+.highlight-button {
+  background-color: var(--color-red);
+  padding: 0.55rem 1.75rem;
+  border-radius: 0.50rem;
+  border-color: var(--color-white);
+  border-style: solid;
+  transition: ease-out 300ms;
+  color: var(--color-white);
 }
 
 .auth-form {
@@ -62,7 +103,7 @@ p {
   label {
     display: flex;
     flex-direction: column;
-    font-size: clamp(1.2rem, 3vw, 1.7rem);
+    font-size: clamp(1.2rem, 3vw, 1.4rem);
     gap: clamp(0.5rem, 1vw, 0.8rem);
   }
 
@@ -71,13 +112,19 @@ p {
     border: 0.1rem solid var(--color-red);
     border-radius: 0.3rem;
     font-family: Georgia, 'Times New Roman', Times, serif;
-    font-size: clamp(1.2rem, 3vw, 1.6rem)
+    font-size: clamp(1rem, 3vw, 1.2rem)
   }
 
   .submit-login {
-    background-color: var(--color-blue);
-    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    font-size: clamp(1.2rem, 3vw, 1.4rem);
     margin-top: 1rem;
+    background-color: var(--color-red);
+    padding: 0.55rem 1.75rem;
+    border-radius: 0.50rem;
+    border-color: var(--color-white);
+    border-style: solid;
+    transition: ease-out 300ms;
+    color: var(--color-white);
   }
 }
 

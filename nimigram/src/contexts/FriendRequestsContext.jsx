@@ -9,6 +9,7 @@ export function useFriendRequests() {
     return useContext(FriendRequestContext);
 }
 
+//preciso fazer com que atualize quando um amigo for removido
 export function FriendRequestsProvider({children}) {
     const {currentUser} = useAuth();
 
@@ -17,10 +18,12 @@ export function FriendRequestsProvider({children}) {
     const [pendingRequests, setPendingRequests] = useState(null);
     const [requestError, setRequestError] = useState('');
 
+    const uid = currentUser ? currentUser.uid : null;
+
     useEffect(() => {
         const requestsRef = collection(db, 'friendRequests');
 
-        // Duas igualdades em campos diferentes não precisam de índice composto
+        if (!uid) return
         const sentRequests = query(requestsRef,
             where('requester', '==', currentUser.uid),
             where('state', '==', 'approved'));
@@ -55,13 +58,13 @@ export function FriendRequestsProvider({children}) {
             unsubscribeSent();
             unsubscribeReceived();
         };
-    }, [currentUser.uid]);
+    }, [uid]);
 
     useEffect(() => {
-
+        if(!uid) return;
         const pendingQuery = query(
             collection(db, 'friendRequests'),
-            where('requested', '==', currentUser.uid),
+            where('requested', '==', uid),
             where('state', '==', 'pending')
         );
 
@@ -78,7 +81,7 @@ export function FriendRequestsProvider({children}) {
                 console.log(error);
                 setRequestError('Não foi possível carregar as solicitações.');
             });
-    }, [currentUser.uid]);
+    }, [uid]);
 
     const friendsLoading = sentFriends === null || receivedFriends === null;
 
@@ -88,6 +91,7 @@ export function FriendRequestsProvider({children}) {
     const friends = [...new Set([...(sentFriends ?? []), ...(receivedFriends ?? [])])];
 
     const value = {
+        uid,
         friends,
         friendsLoading,
         requestError,

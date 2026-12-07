@@ -4,8 +4,6 @@ import {login} from "../../firebase/auth.js";
 import {useAuth} from "../../contexts/AuthContext.jsx";
 
 export default function Login() {
-    const {userLoggedIn} = useAuth();
-
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [isSingingIn, setIsSingingIn] = useState(false);
