@@ -1,7 +1,7 @@
 import {initializeApp} from "firebase/app";
 import {getAnalytics} from "firebase/analytics";
 import {getAuth} from "firebase/auth"
-import {getFirestore} from "firebase/firestore";
+import {initializeFirestore} from "firebase/firestore";
 
 const firebaseConfig = {
     apiKey: "AIzaSyDF2dnYg5XE9BC0LKiZPAYTOhEc8BF5TaQ",
@@ -16,6 +16,8 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
 const auth = getAuth(app);
-const db = getFirestore(app);
+
+//deteta sozinho quando o canal em tempo real não funciona e passa a usar pedidos HTTP normais
+const db = initializeFirestore(app, {experimentalAutoDetectLongPolling: true});
 
 export {app, auth, db};
