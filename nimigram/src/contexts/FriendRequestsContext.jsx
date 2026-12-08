@@ -1,4 +1,4 @@
-import {useEffect, useState, createContext, useContext} from "react"
+import {useEffect, useState, createContext, useContext, useMemo} from "react"
 import {collection, doc, onSnapshot, query, where} from "firebase/firestore";
 import {db} from "../firebase/firebase.js";
 import {useAuth} from "./AuthContext.jsx";
@@ -20,6 +20,11 @@ export function FriendRequestsProvider({children}) {
 
     const uid = currentUser ? currentUser.uid : null;
 
+    const friends = useMemo(
+        () => [...new Set([...(sentFriends ?? []), ...(receivedFriends ?? [])])],
+        [sentFriends, receivedFriends]
+    );
+
     useEffect(() => {
         const requestsRef = collection(db, 'friendRequests');
 
@@ -35,6 +40,8 @@ export function FriendRequestsProvider({children}) {
         const handleError = (error) => {
             console.log(error);
             setRequestError('Não foi possível carregar os amigos.');
+            setSentFriends([]);
+            setReceivedFriends([]);
         }
 
         const unsubscribeSent = onSnapshot(
@@ -80,15 +87,13 @@ export function FriendRequestsProvider({children}) {
             (error) => {
                 console.log(error);
                 setRequestError('Não foi possível carregar as solicitações.');
+                setPendingRequests(null);
             });
     }, [uid]);
 
-    const friendsLoading = sentFriends === null || receivedFriends === null;
+    const friendsLoading = uid !== null && (sentFriends === null || receivedFriends === null);
 
     const requestsLoading = pendingRequests === null
-
-    // Junta as duas listas. O Set remove repetidos (se os dois se enviaram pedidos aprovados, o amigo só aparece uma vez)
-    const friends = [...new Set([...(sentFriends ?? []), ...(receivedFriends ?? [])])];
 
     const value = {
         uid,

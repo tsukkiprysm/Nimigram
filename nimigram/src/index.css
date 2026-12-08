@@ -20,3 +20,8 @@ body, button, input, p {
 button {
     cursor: pointer;
 }
+
+button:disabled {
+    cursor: auto;
+    color:  color-mix(in srgb, var(--color-text), transparent 50%);
+}

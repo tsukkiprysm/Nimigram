@@ -18,7 +18,7 @@ function DashboardListing(props) {
             </div>
             <hr></hr>
             <select></select>
-            <div>{props.list}</div>
+            <div className={'dash-list-content'}>{props.list}</div>
             {!isMobile && <button className={'new-letter-button'}
                                   onClick={() => {navigate('/carta/nova-carta')}}>
                               <img src={Add} alt={'New letter'}/>

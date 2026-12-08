@@ -7,19 +7,26 @@ function UserItem(props) {
     const {currentUser} = useAuth();
 
     //o botão precisa ler esse estado para saber se dá para adicionar, não dá ou se já é amigo
-    const [requestState, setRequestState] = useState(null);
+    const [sentState, setSentState] = useState(null);
+    const [receivedState, setReceivedState] = useState(null);
     const [isRequesting, setIsRequesting] = useState(false);
     const [error, setError] = useState('');
 
     const uidCombo = `${currentUser.uid}${props.id}`
     const reverseUidCombo = `${props.id}${currentUser.uid}`
 
+    const states = [sentState, receivedState];
+    const requestState =
+        states.includes('approved') ? 'approved' :
+            states.includes('pending') ? 'pending' :
+                null;
+
     //useEffect? para ler a db sempre e ver se mudou o estado na coleção
     useEffect(() => {
         return onSnapshot(
             doc(db, 'friendRequests', uidCombo),
             (snapshot) => {
-                setRequestState(snapshot.exists() ? snapshot.data().state : null);
+                setSentState(snapshot.data()?.state ?? null);
             },
             (error) => {
                 console.log(error);
@@ -35,7 +42,7 @@ function UserItem(props) {
         return onSnapshot(
             doc(db, 'friendRequests', reverseUidCombo),
             (snapshot) => {
-                setRequestState(snapshot.exists() ? snapshot.data().state : null);
+                setReceivedState(snapshot.data()?.state ?? null);
             },
             (error) => {
                 console.log(error);
@@ -48,7 +55,7 @@ function UserItem(props) {
     const renderButton = () => {
         switch(requestState) {
             case 'pending':
-                return <p>Solicitação enviada</p>
+                return <p>{sentState === 'pending' ? 'Solicitação enviada' : 'Enviou-te um pedido'}</p>
             case 'approved':
                 return <p style={{padding: '0 1rem'}}>Amigos</p>
             case null:

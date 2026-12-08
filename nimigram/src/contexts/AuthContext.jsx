@@ -32,14 +32,11 @@ export function AuthProvider({ children }) {
 
         //ouvinte
         return onSnapshot(
-            //referencia na db
             doc(db, 'users', uid),
-            //função de sucesso
             (snapshot) => {
                 setUserProfile(snapshot.exists() ? snapshot.data() : null);
                 setProfileUid(uid);
             },
-            //função de erro
             (error) => {
                 console.error('Erro ao ler o perfil:', error);
                 setUserProfile(null);
@@ -60,13 +57,6 @@ export function AuthProvider({ children }) {
     }
 
     const profileLoading = uid !== null && profileUid !== uid;
-
-    console.log(currentUser);
-    console.log(uid);
-    console.log('UserProfile contexto: ' + userProfile);
-    console.log(profileUid);
-    console.log('ProfileLoading contexto: ' + profileLoading);
-    console.log('UserLoggedIn contexto: ' + userLoggedIn);
 
     const value = {
         currentUser,

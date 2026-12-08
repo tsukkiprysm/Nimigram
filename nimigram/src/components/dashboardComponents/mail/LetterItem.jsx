@@ -23,10 +23,9 @@ function LetterItem(props) {
             },
             (error) => console.log(error)
         )
-    }, []);
+    }, [props.id]);
 
     useEffect(() => {
-        console.log(letterData);
         if (letterData !== null) {
             if (way === 'sent') {
                 return onSnapshot(
@@ -50,7 +49,18 @@ function LetterItem(props) {
                 )
             }
         }
-    }, [letterData]);
+    }, [letterData]); //está recriando o listener sempre que a carta muda
+
+    //Outra forma de fazer o código acima:
+    // const otherUid = way === 'sent' ? letterData?.addresse : letterData?.sender;
+    // useEffect(() => {
+    //     if (!otherUid) return;
+    //     return onSnapshot(
+    //         doc(db, 'users', otherUid),
+    //         (snapshot) => setName(snapshot.data()?.name ?? 'Desconhecido'),
+    //         (error) => console.log(error)
+    //     );
+    // }, [otherUid]); //Assim, só recria o listener quando muda o outro uid para a carta
 
     const navigate = useNavigate();
 

@@ -117,7 +117,7 @@ function LetterPage() {
                         setTime(snapshot.data().date.toDate().toLocaleString());
                         const lat = snapshot.data().location.latitude;
                         const lon = snapshot.data().location.longitude
-                        setLocation(getLocationName(lat, lon));
+                        getLocationName(lat, lon).then(setLocation).catch(console.log);
                     } else {
                         setContent('');
                     }
@@ -224,7 +224,7 @@ function LetterPage() {
                     <div className={'letter-content'}>
                         <div className={'letter-info'}>
                             <p>{time}</p>
-                            <p>{location}</p>
+                            <p>{location && location}</p>
                         </div>
                         <BlockNoteView editor={editor} theme={'light'} editable={false} data-theming-css-demo/>
                     </div>

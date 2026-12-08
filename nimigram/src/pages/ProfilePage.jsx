@@ -12,7 +12,7 @@ import {useFriendRequests} from "../contexts/FriendRequestsContext.jsx";
 
 function ProfilePage() {
     const {userLoggedIn, userProfile, currentUser} = useAuth();
-    const {friends} = useFriendRequests();
+    const {friends, pendingRequests} = useFriendRequests();
 
     const param = useParams();
 
@@ -28,9 +28,14 @@ function ProfilePage() {
     const [photoPreview, setPhotoPreview] = useState(null); // URL local só para pré-visualizar
     const [isSaving, setIsSaving] = useState(false);
     const [isRequesting, setIsRequesting] = useState(false);
-    const [isFriend, setIsFriend] = useState(false);
     const [isUrlCopied, setIsUrlCopied] = useState(false);
+    const [sentState, setSentState] = useState(null);
+    const [receivedState, setReceivedState] = useState(null);
     const [error, setError] = useState('');
+
+    const isFriend = friends.includes(param.useruid);
+    const sentPending = sentState === 'pending';
+    const receivedPending = receivedState === 'pending';
 
     const fileInputRef = useRef(null);
 
@@ -38,7 +43,6 @@ function ProfilePage() {
         setProfile(null);
         setEdit(false);
         if (!uid || param.useruid === uid) return;
-        setIsFriend(friends.includes(param.useruid));
         return onSnapshot(
             doc(db, 'users', param.useruid),
             (snapshot) => {
@@ -48,7 +52,27 @@ function ProfilePage() {
                 console.log(error);
             }
         );
-    }, [param.useruid, uid, friends]);
+    }, [param.useruid, uid]);
+
+    useEffect(() => {
+        setSentState(null);
+        setReceivedState(null);
+        if (!uid || param.useruid === uid) return;
+
+        const listen = (id, setState) => onSnapshot(
+            doc(db, 'friendRequests', id),
+            (snapshot) => setState(snapshot.data()?.state ?? null),
+            (error) => console.log(error)
+        );
+
+        const unsubscribeSent = listen(`${uid}${param.useruid}`, setSentState);
+        const unsubscribeReceived = listen(`${param.useruid}${uid}`, setReceivedState);
+
+        return () => {
+            unsubscribeSent();
+            unsubscribeReceived();
+        };
+    }, [param.useruid, uid]);
 
     //preview da foto
     useEffect(() => {
@@ -185,9 +209,6 @@ function ProfilePage() {
         //não é possível mas idk
         if (param.useruid === uid) return;
 
-        //verificar se o estado é null ou rejected para continuar, apesar de o botão só estar disponíveis nesses 2 mesmo
-        //if (requestState !== null && requestState !== 'rejected') return;
-
         //adicionar a request à coleção friendRequests
         // objeto com {requester: currentUser.uid, requested: props.userUid, state: pending | approved | rejected}
         try {
@@ -214,11 +235,6 @@ function ProfilePage() {
         //não é possível mas idk
         if (param.useruid === uid) return;
 
-        //verificar se o estado é null ou rejected para continuar, apesar de o botão só estar disponíveis nesses 2 mesmo
-        //if (requestState !== null && requestState !== 'rejected') return;
-
-        //adicionar a request à coleção friendRequests
-        // objeto com {requester: currentUser.uid, requested: props.userUid, state: pending | approved | rejected}
         try {
             //começa a solicitação
             setIsRequesting(true);
@@ -291,8 +307,9 @@ function ProfilePage() {
                         <p>{profile.bio}</p>
                         <hr></hr>
                         <button onClick={copyProfileUrl}>{isUrlCopied ? 'Perfil copiado com sucesso!' : 'Compartilhar perfil'}</button>
-                        {/*Preciso fazer com que o botão mude*/}
-                        <button onClick={handleRequest} disabled={isRequesting}>Adicionar amigo</button>
+                        <button onClick={handleRequest} disabled={isRequesting || sentPending || receivedPending}>
+                            {sentPending ? 'Solicitação enviada' : receivedPending ? 'Já te enviou um pedido' : 'Adicionar amigo'}
+                        </button>
                     </div>
                 </section>
             </>}
@@ -300,9 +317,9 @@ function ProfilePage() {
             {param.useruid === uid && edit === true && <>
                 <section id={'profile-page'}>
                     <div className={'back-arrow'}>
-                        <Link to={'/dashboard'}>
+                        <button style={{backgroundColor: 'transparent', padding: '0', border: 'none'}} onClick={() => setEdit(false)}>
                             <img src={arrowBack} alt={'Go back'}/>
-                        </Link>
+                        </button>
                     </div>
                     <div id={'profile-page-content'}>
                         {/* O input de ficheiro fica escondido: o botão da foto é que o abre */}
@@ -311,7 +328,7 @@ function ProfilePage() {
                                accept={'image/*'}
                                hidden={true}
                                onChange={handlePhotoChange}/>
-                        <button type={'button'}
+                        <button className={'change-photo-button'} type={'button'}
                                 onClick={() => fileInputRef.current.click()}
                                 disabled={isSaving}>
                             <img src={photoPreview || (userProfile && userProfile.photoURL) || BlankPfp}

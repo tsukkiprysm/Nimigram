@@ -40,7 +40,7 @@ function AddFriendModal(props) {
             clearTimeout(handler);
         };
 
-    }, [username]);
+    }, [normalizedUsername]);
 
     useEffect(() => {
         if(!debouncedUsername) return;

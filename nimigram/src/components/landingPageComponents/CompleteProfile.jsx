@@ -85,7 +85,6 @@ export default function CompleteProfile() {
 
     return(
         <>
-            {error && alert(error)}
             <div className={'landing-page-content'}>
                 <h1>Quase lá!</h1>
                 <p>Vamos completar o seu perfil</p>
@@ -114,6 +113,7 @@ export default function CompleteProfile() {
                             onChange={(e) => setUsername(u => u = e.target.value)}
                         />
                     </label>
+                    {error && <p>error</p>}
                     <button
                         disabled={isCreatingProfile}
                         className={'submit-login'}

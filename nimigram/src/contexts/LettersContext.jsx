@@ -15,42 +15,38 @@ export function LettersProvider({children}) {
     const [sentLetters, setSentLetterss] = useState(null);
     const [receivedLetters, setReceivedLetters] = useState(null);
 
+    //serve para dependência do useEffects, garantindo que ele corre apenas quando o uid do user muda,
+    //ou seja, quando o user loggado muda
+    const uid = currentUser ? currentUser.uid : null;
+
     useEffect(() => {
         const lettersRef = collection(db, 'letters');
 
-        // Duas igualdades em campos diferentes não precisam de índice composto
-        const sentLetters = query(lettersRef,
-            where('sender', '==', currentUser.uid));
-
-        const receivedLetters = query(lettersRef,
-            where('addresse', '==', currentUser.uid));
-
         const unsubscribeSent = onSnapshot(
-            sentLetters,
-            (snapshot) => {
-                setSentLetterss(snapshot.docs.map((docSnap) => docSnap.id));
-            },
+            query(lettersRef, where('sender', '==', uid)),
+            (snapshot) => setSentLetterss(snapshot.docs.map((d) => d.id)),
             (error) => {
                 console.log(error);
-            });
+                setSentLetterss([]); // um erro não deve bloquear a app
+            }
+        );
 
         const unsubscribeReceived = onSnapshot(
-            receivedLetters,
-            (snapshot) => {
-                setReceivedLetters(snapshot.docs.map((docSnap) => docSnap.id));
-            },
+            query(lettersRef, where('addresse', '==', uid)),
+            (snapshot) => setReceivedLetters(snapshot.docs.map((d) => d.id)),
             (error) => {
                 console.log(error);
-            });
+                setReceivedLetters([]);
+            }
+        );
 
-        // São dois ouvintes, por isso a limpeza cancela os dois
         return () => {
             unsubscribeSent();
             unsubscribeReceived();
         };
-    });
+    }, [uid]);
 
-    const lettersLoading = sentLetters === null || receivedLetters === null;
+    const lettersLoading = uid !== null && (sentLetters === null || receivedLetters === null);
 
     const value = {
         sentLetters,
