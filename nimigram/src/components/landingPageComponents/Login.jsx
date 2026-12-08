@@ -2,8 +2,9 @@ import {useRef, useState} from "react";
 import {Navigate, Link} from "react-router-dom";
 import {login} from "../../firebase/auth.js";
 import {useAuth} from "../../contexts/AuthContext.jsx";
+import arrowBack from "../../assets/arrow_back.svg";
 
-export default function Login() {
+export default function Login(props) {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [isSingingIn, setIsSingingIn] = useState(false);
@@ -27,7 +28,11 @@ export default function Login() {
 
     return(
         <>
-            {error && alert(error)}
+            <div className={'back-arrow'} style={{width: '100%', textAlign: 'left'}}>
+                <button style={{backgroundColor: 'transparent', padding: '0', border: 'none'}} onClick={() => props.goback()}>
+                    <img src={arrowBack} alt={'Go back'}/>
+                </button>
+            </div>
             <div className={'landing-page-content'}>
                 <h1>Login</h1>
                 <form className={'auth-form'} onSubmit={handleSubmit}>
@@ -51,6 +56,7 @@ export default function Login() {
                             onChange={(e) => setPassword(e.target.value)}
                         />
                     </label>
+                    {error && <p>{error}</p>}
                     <button
                         disabled={isSingingIn}
                         className={'submit-login'}

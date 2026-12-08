@@ -20,7 +20,10 @@ function LandingPage() {
     //função renderContent que usa um switch para decidir qual componente mostrar
     const renderContent = () => {
         if(userLoggedIn && !profileLoading && !userProfile) {
-            return <CompleteProfile/>
+            return <ViewTransition enter={"slide-in"} exit={"slide-out"} default={"none"}>
+                <CompleteProfile
+                    goback={() => startTransition(() => setContent('welcome'))}/>
+            </ViewTransition>
         }
 
         switch (content) {
@@ -36,11 +39,13 @@ function LandingPage() {
                 </ViewTransition>
             case 'login':
                 return <ViewTransition key={content} enter="slide-in" exit="slide-out" default="none">
-                    <Login/>
+                    <Login
+                        goback={() => startTransition(() => setContent('introduction'))}/>
                 </ViewTransition>
             case 'create':
                 return <ViewTransition key={content} enter="slide-in" exit="slide-out" default="none">
-                    <CreateAccount/>
+                    <CreateAccount
+                        goback={() => startTransition(() => setContent('introduction'))}/>
                 </ViewTransition>
             default:
                 return null;

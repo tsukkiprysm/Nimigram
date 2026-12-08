@@ -2,8 +2,9 @@ import {useState} from "react";
 import {useAuth} from "../../contexts/AuthContext.jsx";
 import {db} from "../../firebase/firebase.js";
 import {getDocs, doc, collection, runTransaction} from "firebase/firestore";
+import {logout} from "../../firebase/auth.js";
 
-export default function CompleteProfile() {
+export default function CompleteProfile(props) {
     const {currentUser} = useAuth();
 
     const [firstName, setFirstName] = useState('');
@@ -82,6 +83,10 @@ export default function CompleteProfile() {
 
         console.log('UserProfile criado!');
     }
+    const handleLogout = async (e) => {
+        props.goback();
+        await logout();
+    }
 
     return(
         <>
@@ -113,13 +118,18 @@ export default function CompleteProfile() {
                             onChange={(e) => setUsername(u => u = e.target.value)}
                         />
                     </label>
-                    {error && <p>error</p>}
+                    {error && <p>{error}</p>}
                     <button
                         disabled={isCreatingProfile}
                         className={'submit-login'}
                         type={'submit'}
                     >
                         Criar perfil
+                    </button>
+                    <button
+                        className={'create-account-button'}
+                        onClick={(e) => handleLogout(e)}>
+                        Sair e voltar ao início
                     </button>
                 </form>
             </div>

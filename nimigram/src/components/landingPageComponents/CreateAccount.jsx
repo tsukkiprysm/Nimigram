@@ -1,8 +1,9 @@
 import {useRef, useState} from "react";
 import {createUser} from "../../firebase/auth.js";
 import {useAuth} from "../../contexts/AuthContext.jsx";
+import arrowBack from "../../assets/arrow_back.svg";
 
-export default function CreateAccount() {
+export default function CreateAccount(props) {
     const {userLoggedIn} = useAuth();
 
     const emailRef = useRef('');
@@ -42,7 +43,11 @@ export default function CreateAccount() {
 
     return(
         <>
-            {error && alert(error)}
+            <div className={'back-arrow'} style={{width: '100%', textAlign: 'left'}}>
+                <button style={{backgroundColor: 'transparent', padding: '0', border: 'none'}} onClick={() => props.goback()}>
+                    <img src={arrowBack} alt={'Go back'}/>
+                </button>
+            </div>
             <div className={'landing-page-content'}>
                 <h1>Criar conta</h1>
                 <form className={'auth-form'} onSubmit={handleSubmit}>
@@ -76,6 +81,7 @@ export default function CreateAccount() {
                             onChange={(e) => confirmPasswordRef.current = e.target.value}
                         />
                     </label>
+                    {error && <p>{error}</p>}
                     <button
                         disabled={isCreatingAccount}
                         className={'submit-login'}
