@@ -2,6 +2,7 @@ import {useRef, useState} from "react";
 import {createUser} from "../../firebase/auth.js";
 import {useAuth} from "../../contexts/AuthContext.jsx";
 import arrowBack from "../../assets/arrow_back.svg";
+import ErrorPopup from "../ErrorPopup.jsx";
 
 export default function CreateAccount(props) {
     const {userLoggedIn} = useAuth();
@@ -20,11 +21,17 @@ export default function CreateAccount(props) {
         console.log(confirmPasswordRef.current);
 
         if (passwordRef.current !== confirmPasswordRef.current) {
-            return setError('As senhas não são iguais.');
+            return setError({
+                message: 'As senhas não são iguais.',
+                id: Date.now()
+            });
         }
 
         if (passwordRef.current.length < 6) {
-            return setError('A senha deve ter no mínimo 6 caracteres');
+            return setError({
+                message: 'A senha deve ter no mínimo 6 caracteres',
+                id: Date.now()
+            });
         }
 
         if(!isCreatingAccount) {
@@ -34,7 +41,10 @@ export default function CreateAccount(props) {
                 await createUser(emailRef.current, passwordRef.current);
             } catch (error) {
                 console.log(error)
-                setError('Não foi possível criar a conta.');
+                setError({
+                    message: 'Não foi possível criar a conta. ' + error.code,
+                    id: Date.now()
+                });
             }
         }
 
@@ -43,6 +53,8 @@ export default function CreateAccount(props) {
 
     return(
         <>
+            {error && <ErrorPopup key={error?.id} error={error} onClose={() => setError(null)} />}
+
             <div className={'back-arrow'} style={{width: '100%', textAlign: 'left'}}>
                 <button style={{backgroundColor: 'transparent', padding: '0', border: 'none'}} onClick={() => props.goback()}>
                     <img src={arrowBack} alt={'Go back'}/>
@@ -81,7 +93,6 @@ export default function CreateAccount(props) {
                             onChange={(e) => confirmPasswordRef.current = e.target.value}
                         />
                     </label>
-                    {error && <p>{error}</p>}
                     <button
                         disabled={isCreatingAccount}
                         className={'submit-login'}

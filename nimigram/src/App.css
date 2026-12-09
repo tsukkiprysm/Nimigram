@@ -10,6 +10,12 @@
 @keyframes slide-in  { from { opacity: 0; } }
 @keyframes slide-out { to   { opacity: 0; } }
 
+@keyframes popup {
+  0%        { opacity: 0; transform: translateY(-10px); }
+  10%, 90%  { opacity: 1; transform: translateY(0); }
+  100%      { opacity: 0; transform: translateY(-10px); }
+}
+
 ::view-transition-new(.slide-in)  { animation: slide-in 500ms ease-out 1000ms both; }
 ::view-transition-old(.slide-out) { animation: slide-out 500ms ease-in both; }
 
@@ -79,7 +85,7 @@
     transition: ease-out 300ms;
 
     img {
-      width: 30%;
+      width: 50%;
       transform: translateY(6px);
     }
   }
@@ -126,6 +132,24 @@
     border-style: solid;
     transition: ease-out 300ms;
     color: var(--color-white);
+  }
+}
+
+.error-popup {
+  position: absolute;
+  top: 3vh;
+  background-color: color-mix(in srgb, var(--color-white), transparent 30%);
+  padding: 0.5rem 1rem;
+  border: 1.5px solid var(--color-pink);
+  border-radius: 5px;
+  animation: popup 8s ease-in-out forwards;
+
+  p {
+    color: var(--color-red);
+  }
+
+  &.closing {
+    animation: slide-up 500ms ease-in-out forwards;
   }
 }
 
@@ -597,6 +621,13 @@
 }
 
 @media (min-width: 640px) {
+  #landing-page-section {
+    .google-button {
+      img {
+        width: 30%;
+      }
+  }
+
   #dashboard {
     padding: 6vh 6vw;
     flex-direction: row-reverse;

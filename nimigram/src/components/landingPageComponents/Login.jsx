@@ -1,8 +1,9 @@
-import {useRef, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import {Navigate, Link} from "react-router-dom";
 import {login} from "../../firebase/auth.js";
 import {useAuth} from "../../contexts/AuthContext.jsx";
 import arrowBack from "../../assets/arrow_back.svg";
+import ErrorPopup from "../ErrorPopup.jsx";
 
 export default function Login(props) {
     const [email, setEmail] = useState('');
@@ -14,13 +15,16 @@ export default function Login(props) {
         e.preventDefault();
         if(!isSingingIn) {
             try {
-                setError('');
+                setError(null);
                 setIsSingingIn(true);
                 await login(email, password);
-            } catch (error) {
-                setError('Não foi possível fazer login, erro: ' + error.code);
-            } finally {
                 console.log('User logado!');
+            } catch (error) {
+                setError({
+                    message: 'Não foi possível fazer login, erro: ' + error.code,
+                    id: Date.now(), //salva a data como id do erro pra passar como key pra cada erro constar como novo
+                });
+            } finally {
                 setIsSingingIn(false);
             }
         }
@@ -28,6 +32,8 @@ export default function Login(props) {
 
     return(
         <>
+            {error && <ErrorPopup key={error?.id} error={error} onClose={() => setError(null)} />}
+
             <div className={'back-arrow'} style={{width: '100%', textAlign: 'left'}}>
                 <button style={{backgroundColor: 'transparent', padding: '0', border: 'none'}} onClick={() => props.goback()}>
                     <img src={arrowBack} alt={'Go back'}/>
@@ -56,7 +62,6 @@ export default function Login(props) {
                             onChange={(e) => setPassword(e.target.value)}
                         />
                     </label>
-                    {error && <p>{error}</p>}
                     <button
                         disabled={isSingingIn}
                         className={'submit-login'}

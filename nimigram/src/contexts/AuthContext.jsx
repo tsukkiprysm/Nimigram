@@ -60,6 +60,7 @@ export function AuthProvider({ children }) {
 
     const value = {
         currentUser,
+        uid,
         userLoggedIn,
         loading,
         userProfile,

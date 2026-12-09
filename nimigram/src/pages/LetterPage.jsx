@@ -1,5 +1,5 @@
 import {useState, useEffect} from "react";
-import {useNavigate, useParams} from "react-router-dom";
+import {Navigate, useNavigate, useParams} from "react-router-dom";
 import React from "react";
 import { useCreateBlockNote } from "@blocknote/react";
 import { BlockNoteView } from "@blocknote/mantine";
@@ -86,7 +86,7 @@ const uploadFile = async (file) => {
 }
 
 function LetterPage() {
-    const {currentUser} = useAuth();
+    const {currentUser, uid} = useAuth();
     const {friends, friendsLoading, requestError} = useFriendRequests();
 
     const editor = useCreateBlockNote({uploadFile});
@@ -176,61 +176,65 @@ function LetterPage() {
 
 
     return(
-        <main id={'letter-view-page'}>
-            {!addresse && mode === 'write' && <>
-                <div className={'letter-choose-addresse'}>
-                    <div className={'friends-grid'}>
-                        {!friendsLoading && friends.map((friend) => {
-                            const chooseAddresse = () => setAddresse(friend);
-                            return (
-                                <FriendItem key={friend}
-                                            friend={friend}
-                                            onclick={chooseAddresse}/>
-                            );
-                        })}
-                    </div>
-                </div>
-            </>}
+        <>
+            {!uid && <Navigate to={'/'}></Navigate>}
 
-            {addresse && mode === 'write' && <>
-                <div className={'letter-container'}>
-                    <div className={'letter-content'}>
-                        <BlockNoteView editor={editor} theme={'light'} onChange={handleChange} data-theming-css-demo/>
-                    </div>
-                </div>
-                <div className={'letter-side-bar'}>
-                    <div className={'envelope-color'}>
-                        <button onClick={() => setEnvelopeColor('pink')}>
-                            <img src={Pink} alt={'Pink envelope'}/>
-                        </button>
-                        <button onClick={() => setEnvelopeColor('blue')}>
-                            <img src={Blue} alt={'Blue envelope'}/>
-                        </button>
-                        <button onClick={() => setEnvelopeColor('white')}>
-                            <img src={White} alt={'White envelope'}/>
-                        </button>
-                        <button onClick={() => setEnvelopeColor('red')}>
-                            <img src={Red} alt={'Red envelope'}/>
-                        </button>
-                    </div>
-                    <button onClick={(e) => sendLetter(e)} className={'letter-send-button'}>
-                        Enviar
-                    </button>
-                </div>
-            </>}
-
-            {mode === 'view' && <>
-                <div className={'letter-container'}>
-                    <div className={'letter-content'}>
-                        <div className={'letter-info'}>
-                            <p>{time}</p>
-                            <p>{location && location}</p>
+            <main id={'letter-view-page'}>
+                {!addresse && mode === 'write' && <>
+                    <div className={'letter-choose-addresse'}>
+                        <div className={'friends-grid'}>
+                            {!friendsLoading && friends.map((friend) => {
+                                const chooseAddresse = () => setAddresse(friend);
+                                return (
+                                    <FriendItem key={friend}
+                                                friend={friend}
+                                                onclick={chooseAddresse}/>
+                                );
+                            })}
                         </div>
-                        <BlockNoteView editor={editor} theme={'light'} editable={false} data-theming-css-demo/>
                     </div>
-                </div>
-            </>}
-        </main>
+                </>}
+
+                {addresse && mode === 'write' && <>
+                    <div className={'letter-container'}>
+                        <div className={'letter-content'}>
+                            <BlockNoteView editor={editor} theme={'light'} onChange={handleChange} data-theming-css-demo/>
+                        </div>
+                    </div>
+                    <div className={'letter-side-bar'}>
+                        <div className={'envelope-color'}>
+                            <button onClick={() => setEnvelopeColor('pink')}>
+                                <img src={Pink} alt={'Pink envelope'}/>
+                            </button>
+                            <button onClick={() => setEnvelopeColor('blue')}>
+                                <img src={Blue} alt={'Blue envelope'}/>
+                            </button>
+                            <button onClick={() => setEnvelopeColor('white')}>
+                                <img src={White} alt={'White envelope'}/>
+                            </button>
+                            <button onClick={() => setEnvelopeColor('red')}>
+                                <img src={Red} alt={'Red envelope'}/>
+                            </button>
+                        </div>
+                        <button onClick={(e) => sendLetter(e)} className={'letter-send-button'}>
+                            Enviar
+                        </button>
+                    </div>
+                </>}
+
+                {mode === 'view' && <>
+                    <div className={'letter-container'}>
+                        <div className={'letter-content'}>
+                            <div className={'letter-info'}>
+                                <p>{time}</p>
+                                <p>{location && location}</p>
+                            </div>
+                            <BlockNoteView editor={editor} theme={'light'} editable={false} data-theming-css-demo/>
+                        </div>
+                    </div>
+                </>}
+            </main>
+        </>
     );
 }
 

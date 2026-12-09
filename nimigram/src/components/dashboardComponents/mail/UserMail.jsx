@@ -1,8 +1,10 @@
 import {useLetter} from "../../../contexts/LettersContext.jsx";
 import {useEffect} from "react";
 import LetterItem from "./LetterItem.jsx";
+import {useAuth} from "../../../contexts/AuthContext.jsx";
 
 function UserMail(){
+    const {uid} = useAuth()
     const {receivedLetters, lettersLoading} = useLetter();
 
     useEffect(() => {
@@ -14,7 +16,7 @@ function UserMail(){
             {lettersLoading && <p>Carregando cartas...</p>}
 
             <div className={'letters-grid'}>
-                {!lettersLoading && receivedLetters.map((letter) =>
+                {!lettersLoading && uid && receivedLetters.map((letter) =>
                     <LetterItem
                         key={letter}
                         id={letter}

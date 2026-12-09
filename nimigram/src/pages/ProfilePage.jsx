@@ -11,14 +11,12 @@ import {getAvatarUrl, uploadImage, validateImageFile} from "../services/cloudina
 import {useFriendRequests} from "../contexts/FriendRequestsContext.jsx";
 
 function ProfilePage() {
-    const {userLoggedIn, userProfile, currentUser} = useAuth();
+    const {userProfile, uid} = useAuth();
     const {friends, pendingRequests} = useFriendRequests();
 
     const param = useParams();
 
     const navigate = useNavigate();
-
-    const uid = currentUser ? currentUser.uid : null;
 
     const [profile, setProfile] = useState(null);
 
@@ -252,7 +250,7 @@ function ProfilePage() {
 
     return(
         <>
-            {!userLoggedIn && <Navigate to={'/'}></Navigate>}
+            {!uid && <Navigate to={'/'}></Navigate>}
 
             {param.useruid === uid && edit === false && <>
                 <section id={'profile-page'}>
@@ -264,7 +262,7 @@ function ProfilePage() {
                     <div id={'profile-page-content'}>
                         <img src={userProfile && userProfile.photoURL ? userProfile.photoURL : BlankPfp} alt={'Profile Picture'}/>
                         <h1>{userProfile && userProfile.name}</h1>
-                        <p>{userProfile && userProfile.username}</p>
+                        <p>{`@${userProfile ? userProfile.username : ''}`}</p>
                         <p>{userProfile && userProfile.bio}</p>
                         <hr></hr>
                         <button onClick={startEdit}>Editar perfil</button>
@@ -284,7 +282,7 @@ function ProfilePage() {
                     <div id={'profile-page-content'}>
                         <img src={profile.photoURL ? profile.photoURL : BlankPfp} alt={'Profile Picture'}/>
                         <h1>{profile.name}</h1>
-                        <p>{profile.username}</p>
+                        <p>{`@${userProfile ? userProfile.username : ''}`}</p>
                         <p>{profile.bio}</p>
                         <hr></hr>
                         <button onClick={copyProfileUrl}>{isUrlCopied ? 'Perfil copiado com sucesso!' : 'Compartilhar perfil'}</button>
@@ -303,7 +301,7 @@ function ProfilePage() {
                     <div id={'profile-page-content'}>
                         <img src={profile.photoURL ? profile.photoURL : BlankPfp} alt={'Profile Picture'}/>
                         <h1>{profile.name}</h1>
-                        <p>{profile.username}</p>
+                        <p>{`@${userProfile ? userProfile.username : ''}`}</p>
                         <p>{profile.bio}</p>
                         <hr></hr>
                         <button onClick={copyProfileUrl}>{isUrlCopied ? 'Perfil copiado com sucesso!' : 'Compartilhar perfil'}</button>

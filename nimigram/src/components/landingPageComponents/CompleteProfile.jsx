@@ -3,6 +3,7 @@ import {useAuth} from "../../contexts/AuthContext.jsx";
 import {db} from "../../firebase/firebase.js";
 import {getDocs, doc, collection, runTransaction} from "firebase/firestore";
 import {logout} from "../../firebase/auth.js";
+import ErrorPopup from "../ErrorPopup.jsx";
 
 export default function CompleteProfile(props) {
     const {currentUser} = useAuth();
@@ -35,7 +36,10 @@ export default function CompleteProfile(props) {
 
         //checar se o username é valido com regex
         if (!isValidUsername(normalizedUsername)) {
-            setError('O nome de utilizador deve começar com uma letra e ter entre 5 e 25 caracteres (a-z, números e _).');
+            setError({
+                message: 'O nome de utilizador deve começar com uma letra e ter entre 5 e 25 caracteres (a-z, números e _).',
+                id: Date.now()
+            });
             return;
         }
 
@@ -73,14 +77,19 @@ export default function CompleteProfile(props) {
             console.log(error);
 
             if (error.code === 'username-taken') {
-                setError('O nome de utilizador não está disponível.');
+                setError({
+                    message: 'O nome de utilizador não está disponível.',
+                    id: Date.now()
+                });
             } else {
-                setError('Ocorreu um erro: ' + error.code);
+                setError({
+                    message: 'Ocorreu um erro: ' + error.code,
+                    id: Date.now()
+                });
             }
         } finally {
             setIsCreatingProfile(false);
         }
-
         console.log('UserProfile criado!');
     }
     const handleLogout = async (e) => {
@@ -90,6 +99,8 @@ export default function CompleteProfile(props) {
 
     return(
         <>
+            {error && <ErrorPopup key={error?.id} error={error} onClose={() => setError(null)} />}
+
             <div className={'landing-page-content'}>
                 <h1>Quase lá!</h1>
                 <p>Vamos completar o seu perfil</p>
@@ -118,7 +129,6 @@ export default function CompleteProfile(props) {
                             onChange={(e) => setUsername(u => u = e.target.value)}
                         />
                     </label>
-                    {error && <p>{error}</p>}
                     <button
                         disabled={isCreatingProfile}
                         className={'submit-login'}

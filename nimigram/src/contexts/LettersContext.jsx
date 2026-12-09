@@ -10,14 +10,13 @@ export function useLetter() {
 }
 
 export function LettersProvider({children}) {
-    const {currentUser} = useAuth();
+    const {uid} = useAuth();
 
     const [sentLetters, setSentLetterss] = useState(null);
     const [receivedLetters, setReceivedLetters] = useState(null);
 
     //serve para dependência do useEffects, garantindo que ele corre apenas quando o uid do user muda,
     //ou seja, quando o user loggado muda
-    const uid = currentUser ? currentUser.uid : null;
 
     useEffect(() => {
         const lettersRef = collection(db, 'letters');
