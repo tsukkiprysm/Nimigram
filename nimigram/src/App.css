@@ -233,41 +233,56 @@
 }
 
 #letter-view-page {
-  padding: 10vh 10vw;
+  padding: 10vh 8vw;
   background: radial-gradient(135.63% 98.68% at 50% 50%, var(--color-white) 27.88%, var(--color-pink) 100%) fixed;
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  gap: 4rem;
+  gap: 2rem;
+  position: relative;
 
   .letter-choose-addresse {
-    flex: 1;
-    min-height: calc(100dvh - 20vh);
-    padding: 5vh 5vw;
-    background-color: var(--color-white);
-    border: 1.5px solid var(--color-red);
-    border-radius: 2rem;
+    max-width: 100%;
+    max-height: calc(100dvh - 20vh);
+    display: flex;
+    flex-direction: column;
+
+    h1 {
+      text-align: center;
+    }
+
+    .friends-grid {
+      padding: 3vh 3vw;
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      background-color: var(--color-white);
+      border: 1.5px solid var(--color-red);
+      border-radius: 0.5rem;
+    }
   }
 
   .letter-container {
     flex: 1;
     min-height: calc(100dvh - 20vh);
     display: flex;
+    max-width: 100%;
 
     .letter-content {
       width: 100%;
       flex: 1;
-      padding: 5vh 0;
+      padding: 4vh 6vw;
       background-color: var(--color-white);
       border: 1.5px solid var(--color-red);
-      border-radius: 2rem;
+      border-radius: 0.5rem;
 
       .bn-root, .bn-editor, .bn-suggestion-menu, .bn-suggestion-menu-item {
         font-family: var(--font-family);
         font-size: clamp(1rem, 2vw, 1.3rem) !important;
       }
     }
+
     .letter-info {
-      padding: 0 4vw;
       display: flex;
       justify-content: space-between;
       color: color-mix(in srgb, var(--color-text), transparent 50%);
@@ -276,30 +291,31 @@
     h1 {
       text-align: center;
     }
+
+    .bn-editor {
+      padding: 0;
+    }
   }
 
   .letter-side-bar {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    height: calc(100dvh - 20vh);
     gap: 2rem;
+    max-width: 100%;
 
     .envelope-color {
       flex: 1;
       background-color: var(--color-white);
       border: 1.5px solid var(--color-red);
-      border-radius: 1rem;
+      border-radius: 0.5rem;
       display: flex;
-      flex-direction: column;
-      justify-content: space-around;
+      justify-content: space-between;
       align-items: center;
 
       button {
         background-color: transparent;
-        padding: 1vh 1vw;
         border: none;
-        width: 8vw;
+        padding: 2vh 2vw;
 
         img {
           width: 100%;
@@ -308,15 +324,17 @@
 
       button:focus {
         background-color: #BFC8D9;
+        border-radius: 0.5rem;
       }
     }
   }
 
   .letter-send-button {
-    background-color: var(--color-white);
+    background-color: var(--color-red);
     padding: 2rem;
-    border: 1.5px solid var(--color-red);
-    border-radius: 1rem;
+    border: 1.5px solid var(--color-white);
+    border-radius: 0.5rem;
+    color: var(--color-white);
 
     img {
       width: 100%;
@@ -579,12 +597,12 @@
       margin-bottom: 1rem;
     }
   }
+}
 
-  .back-arrow {
-    position: absolute;
-    left: 6vw;
-    top: 6vh;
-  }
+.back-arrow {
+  position: absolute;
+  left: 6vw;
+  top: 6vh;
 }
 
 .profile-button-container {
@@ -624,8 +642,9 @@
   #landing-page-section {
     .google-button {
       img {
-        width: 30%;
+        width: 30%
       }
+    }
   }
 
   #dashboard {
@@ -648,6 +667,7 @@
     hr {
       border: 1.5px solid var(--color-red);
     }
+
     select {
       width: 20%;
     }
@@ -673,14 +693,65 @@
     width: 60vw;
   }
 
+  #letter-view-page {
+    flex-direction: row;
+    justify-content: center;
+    gap: 4rem;
+
+    .letter-container {
+      max-width: 70%;
+
+      .letter-content {
+        padding: 6vh 4vw;
+      }
+    }
+
+    .letter-choose-addresse {
+      max-width: 70%;
+      margin: auto;
+    }
+
+    .letter-side-bar {
+      flex-direction: column;
+      max-width: 20%;
+
+      .envelope-color {
+        flex-direction: column;
+        justify-content: space-around;
+      }
+    }
+  }
+
 }
 
 @media (min-width: 1024px) {
-  .friends-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+    .friends-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
 
-  .letters-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    .letters-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+  #letter-view-page {
+    flex-direction: row;
+
+    .letter-container {
+      max-width: 60%;
+    }
+
+    .letter-choose-addresse {
+      max-width: 60%;
+    }
+
+    .letter-side-bar {
+      max-width: 12%;
+
+      .envelope-color {
+        button {
+          padding: 1vh 1vw;
+        }
+      }
+    }
   }
 }

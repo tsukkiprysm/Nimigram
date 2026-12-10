@@ -1,7 +1,6 @@
 import {useState, useEffect} from "react";
 import {Navigate, useNavigate, useParams} from "react-router-dom";
 import React from "react";
-import { useCreateBlockNote } from "@blocknote/react";
 import { BlockNoteView } from "@blocknote/mantine";
 import "@blocknote/mantine/style.css";
 import {addDoc, collection, onSnapshot, serverTimestamp, doc} from "firebase/firestore";
@@ -14,6 +13,12 @@ import Blue from "../assets/blue-env.svg"
 import White from "../assets/white-env.svg"
 import Red from "../assets/red-env.svg"
 import {getContentImageUrl, uploadImage, validateImageFile} from "../services/cloudinary.jsx";
+import { BlockNoteSchema, defaultBlockSpecs } from "@blocknote/core";
+import { filterSuggestionItems, insertOrUpdateBlockForSlashMenu } from "@blocknote/core/extensions";
+import { useCreateBlockNote, SuggestionMenuController, getDefaultReactSlashMenuItems } from "@blocknote/react";
+import { createYoutubeBlock } from "../custom_blocks/YoutubeBlock.jsx";
+import { createSpotifyBlock } from "../custom_blocks/SpotifyBlock.jsx";
+import arrowBack from "../assets/arrow_back.svg";
 
 
 const getLocation = () => {
@@ -85,11 +90,21 @@ const uploadFile = async (file) => {
     return getContentImageUrl(url);
 }
 
+const { audio, file, ...blocks } = defaultBlockSpecs;
+
+const schema = BlockNoteSchema.create({
+    blockSpecs: {
+        ...blocks,
+        youtube: createYoutubeBlock(),
+        spotify: createSpotifyBlock(),
+    },
+});
+
 function LetterPage() {
     const {currentUser, uid} = useAuth();
     const {friends, friendsLoading, requestError} = useFriendRequests();
 
-    const editor = useCreateBlockNote({uploadFile});
+    const editor = useCreateBlockNote({schema, uploadFile});
 
     const params = useParams();
     const mode = params.id === 'nova-carta' ? 'write' : 'view'
@@ -181,7 +196,13 @@ function LetterPage() {
 
             <main id={'letter-view-page'}>
                 {!addresse && mode === 'write' && <>
+                    <div className={'back-arrow'}>
+                        <button style={{backgroundColor: 'transparent', padding: '0', border: 'none'}} onClick={() => navigate('/dashboard')}>
+                            <img src={arrowBack} alt={'Go back'}/>
+                        </button>
+                    </div>
                     <div className={'letter-choose-addresse'}>
+                        <h1>Escolha um amigo</h1>
                         <div className={'friends-grid'}>
                             {!friendsLoading && friends.map((friend) => {
                                 const chooseAddresse = () => setAddresse(friend);
@@ -196,9 +217,35 @@ function LetterPage() {
                 </>}
 
                 {addresse && mode === 'write' && <>
+                    <div className={'back-arrow'}>
+                        <button style={{backgroundColor: 'transparent', padding: '0', border: 'none'}} onClick={() => setAddresse(null)}>
+                            <img src={arrowBack} alt={'Go back'}/>
+                        </button>
+                    </div>
                     <div className={'letter-container'}>
                         <div className={'letter-content'}>
-                            <BlockNoteView editor={editor} theme={'light'} onChange={handleChange} data-theming-css-demo/>
+                            <BlockNoteView editor={editor} theme={'light'} onChange={handleChange} slashMenu={false} data-theming-css-demo>
+                                <SuggestionMenuController
+                                    triggerCharacter="/"
+                                    getItems={async (query) =>
+                                        filterSuggestionItems([
+                                            ...getDefaultReactSlashMenuItems(editor),
+                                            {
+                                                title: "YouTube",
+                                                group: "Media",
+                                                aliases: ["video"],
+                                                onItemClick: () => insertOrUpdateBlockForSlashMenu(editor, { type: "youtube" }),
+                                            },
+                                            {
+                                                title: "Spotify",
+                                                group: "Media",
+                                                aliases: ["musica", "audio"],
+                                                onItemClick: () => insertOrUpdateBlockForSlashMenu(editor, { type: "spotify" }),
+                                            },
+                                        ], query)
+                                    }
+                                />
+                            </BlockNoteView>
                         </div>
                     </div>
                     <div className={'letter-side-bar'}>

@@ -34,7 +34,7 @@ export default function Login(props) {
         <>
             {error && <ErrorPopup key={error?.id} error={error} onClose={() => setError(null)} />}
 
-            <div className={'back-arrow'} style={{width: '100%', textAlign: 'left'}}>
+            <div className={'back-arrow'}>
                 <button style={{backgroundColor: 'transparent', padding: '0', border: 'none'}} onClick={() => props.goback()}>
                     <img src={arrowBack} alt={'Go back'}/>
                 </button>

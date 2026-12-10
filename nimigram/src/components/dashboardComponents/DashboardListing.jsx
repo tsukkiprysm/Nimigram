@@ -19,10 +19,10 @@ function DashboardListing(props) {
             <hr></hr>
             <select></select>
             <div className={'dash-list-content'}>{props.list}</div>
-            {!isMobile && <button className={'new-letter-button'}
-                                  onClick={() => {navigate('/carta/nova-carta')}}>
-                              <img src={Add} alt={'New letter'}/>
-                          </button>}
+            <button className={'new-letter-button'}
+                    onClick={() => {navigate('/carta/nova-carta')}}>
+                <img src={Add} alt={'New letter'}/>
+            </button>
         </section>
     );
 }
