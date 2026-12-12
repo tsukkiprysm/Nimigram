@@ -4,7 +4,7 @@ import Pink from "../../../assets/pink-env.svg"
 import Blue from "../../../assets/blue-env.svg"
 import White from "../../../assets/white-env.svg"
 import Red from "../../../assets/red-env.svg"
-import {doc, onSnapshot} from "firebase/firestore";
+import {doc, getDoc, onSnapshot, updateDoc} from "firebase/firestore";
 import {db} from "../../../firebase/firebase.js";
 import Envelope from "./Envelope.jsx";
 import {useNavigate} from "react-router-dom";
@@ -63,6 +63,20 @@ function LetterItem(props) {
     // }, [otherUid]); //Assim, só recria o listener quando muda o outro uid para a carta
 
     const navigate = useNavigate();
+
+    // talvez seja melhor fazer uma função handleclick pra usar o navigate tbm
+    // const updateStatus = async () => {
+    //     const letterDoc = await getDoc(doc(db, 'letters', props.id));
+    //     const letterSnapshot = letterDoc.data();
+    //     if (letterSnapshot.opened === 'true') return;
+    //     try {
+    //         await updateDoc(doc(db, 'letters', props.id),
+    //             {
+    //                 opened: true
+    //             }
+    //             )
+    //     }
+    // }
 
     return(
         <div className={'letter-display'}>

@@ -9,21 +9,32 @@ function NotificationList(){
     const {pendingRequests, requestsLoading, requestError} = useFriendRequests();
 
     return(
-        <div style={{overflow: 'auto'}}>
-            {requestsLoading && <p>A carregar...</p>}
+        <>
+            {requestsLoading &&
+                <div className={'dash-list-alerts'}>
+                    <p>A carregar...</p>
+                </div>}
 
-            {requestError && <p className={'form-error'}>{requestError}</p>}
+            {requestError &&
+                <div className={'dash-list-alerts'}>
+                    <p>{requestError}</p>
+                </div>}
 
             {!requestsLoading && !requestError && pendingRequests.length === 0 &&
-                <p>Não tens solicitações de amizade pendentes.</p>}
+                <div className={'dash-list-alerts'}>
+                    <p>Não tens notificações.</p>
+                </div>}
 
-            {pendingRequests.map((notification) => (
-                <Notification
-                    key={notification.id}
-                    id={notification.id}
-                    requesterUid={notification.requester}/>
-            ))}
-        </div>
+            {!requestsLoading && !requestError && pendingRequests.length > 0 &&
+                <div style={{overflow: 'auto'}}>
+                    {pendingRequests.map((notification) => (
+                        <Notification
+                            key={notification.id}
+                            id={notification.id}
+                            requesterUid={notification.requester}/>
+                    ))}
+                </div>}
+        </>
     );
 }
 

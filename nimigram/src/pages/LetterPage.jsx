@@ -176,7 +176,8 @@ function LetterPage() {
                 date: serverTimestamp(),
                 location: location,
                 envelopeColor: envelopeColor,
-                content: content
+                content: content,
+                opened: false
             });
 
             navigate('/');

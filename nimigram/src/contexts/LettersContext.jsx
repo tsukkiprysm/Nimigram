@@ -1,7 +1,7 @@
 import {auth, db} from "../firebase/firebase.js"
 import {useAuth} from "./AuthContext.jsx";
 import {useEffect, useState, createContext, useContext} from "react"
-import {collection, doc, onSnapshot, query, where} from "firebase/firestore";
+import {collection, doc, onSnapshot, query, where, orderBy} from "firebase/firestore";
 
 const LettersContext = createContext();
 
@@ -12,8 +12,8 @@ export function useLetter() {
 export function LettersProvider({children}) {
     const {uid} = useAuth();
 
-    const [sentLetters, setSentLetterss] = useState(null);
-    const [receivedLetters, setReceivedLetters] = useState(null);
+    const [sentLettersDesc, setSentLettersDesc] = useState(null);
+    const [receivedLettersDesc, setReceivedLettersDesc] = useState(null);
 
     //serve para dependência do useEffects, garantindo que ele corre apenas quando o uid do user muda,
     //ou seja, quando o user loggado muda
@@ -21,35 +21,38 @@ export function LettersProvider({children}) {
     useEffect(() => {
         const lettersRef = collection(db, 'letters');
 
-        const unsubscribeSent = onSnapshot(
-            query(lettersRef, where('sender', '==', uid)),
-            (snapshot) => setSentLetterss(snapshot.docs.map((d) => d.id)),
+        const unsubscribeSentDesc = onSnapshot(
+            query(lettersRef, where('sender', '==', uid), orderBy('date', 'desc')),
+            (snapshot) => {
+                setSentLettersDesc(snapshot.docs.map((d) => d.id));
+                console.log(sentLettersDesc);
+            },
             (error) => {
                 console.log(error);
-                setSentLetterss([]); // um erro não deve bloquear a app
+                setSentLettersDesc([]); // um erro não deve bloquear a app
             }
         );
 
-        const unsubscribeReceived = onSnapshot(
-            query(lettersRef, where('addresse', '==', uid)),
-            (snapshot) => setReceivedLetters(snapshot.docs.map((d) => d.id)),
+        const unsubscribeReceivedDesc = onSnapshot(
+            query(lettersRef, where('addresse', '==', uid), orderBy('date', 'desc')),
+            (snapshot) => setReceivedLettersDesc(snapshot.docs.map((d) => d.id)),
             (error) => {
                 console.log(error);
-                setReceivedLetters([]);
+                setReceivedLettersDesc([]);
             }
         );
 
         return () => {
-            unsubscribeSent();
-            unsubscribeReceived();
+            unsubscribeSentDesc();
+            unsubscribeReceivedDesc();
         };
     }, [uid]);
 
-    const lettersLoading = uid !== null && (sentLetters === null || receivedLetters === null);
+    const lettersLoading = uid !== null && (sentLettersDesc === null || receivedLettersDesc === null);
 
     const value = {
-        sentLetters,
-        receivedLetters,
+        sentLettersDesc,
+        receivedLettersDesc,
         lettersLoading
     }
 

@@ -30,11 +30,11 @@ export function FriendRequestsProvider({children}) {
 
         if (!uid) return
         const sentRequests = query(requestsRef,
-            where('requester', '==', currentUser.uid),
+            where('requester', '==', uid),
             where('state', '==', 'approved'));
 
         const receivedRequests = query(requestsRef,
-            where('requested', '==', currentUser.uid),
+            where('requested', '==', uid),
             where('state', '==', 'approved'));
 
         const handleError = (error) => {

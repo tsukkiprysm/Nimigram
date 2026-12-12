@@ -17,7 +17,6 @@ function DashboardListing(props) {
                                                      </button>}
             </div>
             <hr></hr>
-            <select></select>
             <div className={'dash-list-content'}>{props.list}</div>
             <button className={'new-letter-button'}
                     onClick={() => {navigate('/carta/nova-carta')}}>

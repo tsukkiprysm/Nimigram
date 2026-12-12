@@ -86,15 +86,13 @@ export function createEmbedBlock({type, label, icon, oembedApi, prefix, height})
                 <ResizableFileBlockWrapper
                     {...props}
                     buttonText={"Adicionar " + label}
-                    buttonIcon={icon}
-                >
+                    buttonIcon={icon}>
                     <Preview
                         block={props.block}
                         editor={props.editor}
                         oembedApi={oembedApi}
                         prefix={prefix}
-                        height={height}
-                    />
+                        height={height}/>
                 </ResizableFileBlockWrapper>
             ),
 

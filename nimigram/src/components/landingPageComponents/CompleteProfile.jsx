@@ -101,7 +101,7 @@ export default function CompleteProfile(props) {
         <>
             {error && <ErrorPopup key={error?.id} error={error} onClose={() => setError(null)} />}
 
-            <div className={'landing-page-content'}>
+            <div className={'landing-page-content complete-profile'}>
                 <h1>Quase lá!</h1>
                 <p>Vamos completar o seu perfil</p>
                 <form className={'auth-form'} onSubmit={handleSubmit}>
@@ -134,7 +134,7 @@ export default function CompleteProfile(props) {
                         className={'submit-login'}
                         type={'submit'}
                     >
-                        Criar perfil
+                        {isCreatingProfile ? 'Criando perfil...' : 'Criar perfil'}
                     </button>
                     <button
                         className={'create-account-button'}

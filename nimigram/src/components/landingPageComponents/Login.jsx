@@ -68,7 +68,7 @@ export default function Login(props) {
                         type={'submit'}
                         value={'Entrar'}
                     >
-                        Entrar
+                        {isSingingIn ? 'Entrando...' : 'Entrar'}
                     </button>
                 </form>
             </div>

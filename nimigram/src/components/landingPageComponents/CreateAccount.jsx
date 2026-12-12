@@ -99,7 +99,7 @@ export default function CreateAccount(props) {
                         type={'submit'}
                         value={'Criar conta'}
                     >
-                        Criar conta
+                        {isCreatingAccount ? 'Criando a conta...' : 'Criar conta'}
                     </button>
                 </form>
             </div>

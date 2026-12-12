@@ -8,22 +8,32 @@ function UserFriends(){
     const navigate = useNavigate();
 
     return(
-        <div>
-            {friendsLoading && !requestError && <p>A carregar...</p>}
+        <>
+            {friendsLoading && !requestError &&
+                <div className={'dash-list-alerts'}>
+                    <p>A carregar...</p>
+                </div>}
 
-            {requestError && <p className={'form-error'}>{requestError}</p>}
+            {requestError &&
+                <div className={'dash-list-alerts'}>
+                    <p>{requestError}</p>
+                </div>}
 
-            {!friendsLoading && !requestError && friends.length === 0 && <p>Ainda não tens amigos.</p>}
+            {!friendsLoading && !requestError && friends.length === 0 &&
+                <div className={'dash-list-alerts'}>
+                    <p>Ainda não tens amigos.</p>
+                </div>}
 
-            <div className={'friends-grid'}>
-                {!friendsLoading && friends.map((friend) => {
-                    const goToProfile = () => navigate(`/perfil/${friend}`)
-                    return (
-                        <FriendItem key={friend} friend={friend} onclick={goToProfile}/>
-                    );
-                })}
-            </div>
-        </div>
+            {!friendsLoading && !requestError && friends.length > 0 &&
+                <div className={'friends-grid'}>
+                    {!friendsLoading && friends.map((friend) => {
+                        const goToProfile = () => navigate(`/perfil/${friend}`)
+                        return (
+                            <FriendItem key={friend} friend={friend} onclick={goToProfile}/>
+                        );
+                    })}
+                </div>}
+        </>
     );
 }
 

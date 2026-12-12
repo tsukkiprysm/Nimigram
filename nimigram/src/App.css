@@ -16,6 +16,11 @@
   100%      { opacity: 0; transform: translateY(-10px); }
 }
 
+@keyframes typing {
+  from {width: 0; display: none}
+  to {width: 100%; display: inline-block}
+}
+
 ::view-transition-new(.slide-in)  { animation: slide-in 500ms ease-out 1000ms both; }
 ::view-transition-old(.slide-out) { animation: slide-out 500ms ease-in both; }
 
@@ -33,6 +38,17 @@
 
   .landing-page-content {
     width: min(100%, 450px);
+  }
+
+  .complete-profile {
+    h1 {
+      margin: 0;
+    }
+
+    p {
+      margin: 0.5rem 0 1.5rem 0;
+      font-size: clamp(1.2rem, 4vw, 1.4rem);
+    }
   }
 
   h1 {
@@ -91,6 +107,20 @@
   }
 }
 
+.landing-page-welcome {
+  p {
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: clamp(1.2rem, 4vw, 1.4rem);
+    margin: 0 auto 0.5rem auto;
+    animation: typing 2s steps(30, end) 500ms;
+  }
+
+  h1 {
+    animation: fadeIn 2s ease-out 2s;
+  }
+}
+
 .highlight-button {
   background-color: var(--color-red);
   padding: 0.55rem 1.75rem;
@@ -104,7 +134,7 @@
 .auth-form {
   display: flex;
   flex-direction: column;
-  gap: clamp(1.2rem, 4vw, 2.2rem);
+  gap: clamp(1rem, 3vw, 1.2rem);
   width: 100%;
 
   label {
@@ -124,7 +154,7 @@
 
   .submit-login {
     font-size: clamp(1.2rem, 3vw, 1.4rem);
-    margin-top: 1rem;
+    margin-top: 1.5rem;
     background-color: var(--color-red);
     padding: 0.55rem 1.75rem;
     border-radius: 0.50rem;
@@ -172,9 +202,8 @@
   min-height: 0;
 
   h1 {
-    font-weight: normal;
     font-size: clamp(1.50rem, 4vw, 2rem);
-    margin: 1rem 0;
+    margin: 1rem 0 0 0;
   }
 
   hr {
@@ -190,7 +219,7 @@
     button {
       background-color: transparent;
       border: none;
-      margin: 1rem 0;
+      margin: 1rem 0 0 0;
       font-size: clamp(1.2rem, 3vw, 1.3rem);
       color: var(--color-red);
       text-decoration: underline;
@@ -202,14 +231,41 @@
     }
   }
 
+  .dash-list-select {
+    display: flex;
+    gap: clamp(0.5rem, 1vw, 0.7rem);
+    align-items: center;
+    font-weight: bold;
+
+    select {
+      background-color: transparent;
+      font-size: clamp(1rem, 3vw, 1.2rem);
+      font-family: var(--font-family);
+      border: none;
+    }
+
+    select:hover {
+      cursor: pointer;
+    }
+
+    select:focus {
+      border: none;
+    }
+  }
+
   .dash-list-content {
     flex: 1;
     min-height: 0;
     overflow: auto;
   }
 
-  select {
-    width: 40%;
+  .dash-list-alerts {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 5vw;
   }
 }
 
@@ -666,10 +722,6 @@
   #dashboard-listing {
     hr {
       border: 1.5px solid var(--color-red);
-    }
-
-    select {
-      width: 20%;
     }
   }
 
