@@ -58,12 +58,6 @@
     margin-bottom: clamp(1.5rem, 3vh, 2.5rem);
   }
 
-  button:hover {
-    background-color: var(--color-blue);
-    color: var(--color-text);
-    border-color: var(--color-white);
-  }
-
   .intro-text {
     margin-bottom: 2rem;
     font-size: clamp(1.2rem, 3vw, 1.6rem);
@@ -76,15 +70,6 @@
     gap: 0.60rem;
     animation: fadeIn 1s ease-out 1.5s both;
     padding: 0 20%;
-  }
-
-  .create-account-button {
-    background-color: var(--color-white);
-    padding: 0.55rem 1.75rem;
-    border-radius: 0.50rem;
-    border-color: var(--color-red);
-    border-style: solid;
-    transition: ease-out 300ms;
   }
 
   .intro-buttons-divider {
@@ -104,6 +89,12 @@
       width: 50%;
       transform: translateY(6px);
     }
+  }
+
+  .google-button:hover {
+    background-color: var(--color-blue);
+    color: var(--color-text);
+    border-color: var(--color-white);
   }
 }
 
@@ -129,6 +120,21 @@
   border-style: solid;
   transition: ease-out 300ms;
   color: var(--color-white);
+}
+
+.secondary-button {
+  background-color: var(--color-white);
+  padding: 0.55rem 1.75rem;
+  border-radius: 0.50rem;
+  border-color: var(--color-red);
+  border-style: solid;
+  transition: ease-out 300ms;
+}
+
+.highlight-button:hover, .secondary-button:hover {
+  background-color: var(--color-blue);
+  color: var(--color-text);
+  border-color: var(--color-white);
 }
 
 .auth-form {
@@ -507,9 +513,11 @@
 
 .notification {
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  align-items: center;
-  padding: 4vh 1vw;
+  align-items: start;
+  padding: 2vh 0;
+  gap: 1rem;
   border-bottom: 1.5px solid var(--color-red);
 
   h2 {
@@ -521,19 +529,15 @@
     font-weight: bold;
   }
 
-  button {
-    padding: 1vh 1vw;
-    margin: 0 1vw;
-    border-radius: 5px;
-    border: 2px solid var(--color-red);
-  }
+  .notification-button-container {
+    display: flex;
+    width: 100%;
+    gap: 1rem;
 
-  .accept-friend {
-    background-color: var(--color-blue);
-  }
-
-  .reject-friend {
-    background-color: var(--color-pink);
+    button {
+      flex: 1;
+      border-color: var(--color-pink);
+    }
   }
 
 }
@@ -774,6 +778,15 @@
     }
   }
 
+  .notification {
+    flex-direction: row;
+    align-items: center;
+    padding: 4vh 1vw;
+  }
+
+  .notification-button-container {
+    max-width: 300px;
+  }
 }
 
 @media (min-width: 1024px) {

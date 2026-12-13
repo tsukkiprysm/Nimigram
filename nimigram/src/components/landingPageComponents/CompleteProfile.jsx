@@ -137,7 +137,7 @@ export default function CompleteProfile(props) {
                         {isCreatingProfile ? 'Criando perfil...' : 'Criar perfil'}
                     </button>
                     <button
-                        className={'create-account-button'}
+                        className={'secondary-button'}
                         onClick={(e) => handleLogout(e)}>
                         Sair e voltar ao início
                     </button>

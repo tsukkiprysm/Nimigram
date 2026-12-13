@@ -9,7 +9,7 @@ export default function Introduction(props) {
             </p>
             <div className={'intro-buttons-container'}>
                 <button className={'highlight-button'} onClick={props.login}>Login</button>
-                <button className={'create-account-button'} onClick={props.create}>Criar conta</button>
+                <button className={'secondary-button'} onClick={props.create}>Criar conta</button>
                 <hr className={'intro-buttons-divider'}></hr>
                 <button className={'google-button'} onClick={loginGoogle}>Entrar com o <img src={GoogleSVG} alt={'Google SVG'}/></button>
             </div>

@@ -42,16 +42,16 @@ function Notification(props) {
                 <h2>Solicitação de amizade</h2>
                 <p>{name}</p>
             </div>
-            <div>
-                <button className={'accept-friend'}
-                        onClick={() => handleUpdate('approved')}
-                        disabled={isUpdating}>
-                    Aceitar
-                </button>
-                <button className={'reject-friend'}
+            <div className={'notification-button-container'}>
+                <button className={'secondary-button'}
                         onClick={() => handleUpdate('rejected')}
                         disabled={isUpdating}>
                     Rejeitar
+                </button>
+                <button className={'highlight-button'}
+                        onClick={() => handleUpdate('approved')}
+                        disabled={isUpdating}>
+                    Aceitar
                 </button>
             </div>
         </div>

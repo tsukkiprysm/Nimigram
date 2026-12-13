@@ -12,6 +12,7 @@ import {useNavigate} from "react-router-dom";
 function LetterItem(props) {
     const [letterData, setLetterData] = useState(null);
     const [name, setName] = useState(null);
+    const [opened, setOpened] = useState(null);
 
     const way = props.way
 
@@ -19,7 +20,13 @@ function LetterItem(props) {
         return onSnapshot(
             doc(db, 'letters', props.id),
             (snapshot) => {
-                snapshot.exists() ? setLetterData(snapshot.data()) : null
+                if (snapshot.exists()) {
+                    setLetterData(snapshot.data());
+                    setOpened(snapshot.data().opened);
+                } else {
+                    setLetterData(null);
+                    setOpened(null);
+                }
             },
             (error) => console.log(error)
         )
@@ -64,24 +71,27 @@ function LetterItem(props) {
 
     const navigate = useNavigate();
 
-    // talvez seja melhor fazer uma função handleclick pra usar o navigate tbm
-    // const updateStatus = async () => {
-    //     const letterDoc = await getDoc(doc(db, 'letters', props.id));
-    //     const letterSnapshot = letterDoc.data();
-    //     if (letterSnapshot.opened === 'true') return;
-    //     try {
-    //         await updateDoc(doc(db, 'letters', props.id),
-    //             {
-    //                 opened: true
-    //             }
-    //             )
-    //     }
-    // }
+    const handleClick = async () => {
+        navigate(`/carta/${props.id}`);
+        if (way === 'received') {
+            if (opened === 'true' || opened === null) return;
+            try {
+                await updateDoc(doc(db, 'letters', props.id),
+                    {
+                        opened: true
+                    });
+            } catch (error) {
+                console.log(error);
+            }
+        }
+    }
 
     return(
         <div className={'letter-display'}>
-            <button className={'letter-button'} onClick={() => navigate(`/carta/${props.id}`)}>
-                <Envelope color={letterData === null ? 'white' : letterData.envelopeColor}/>
+            <button className={'letter-button'} onClick={handleClick}>
+                <Envelope
+                    color={letterData === null ? 'white' : letterData.envelopeColor}
+                    opened={opened}/>
             </button>
             <p>{name}</p>
             <p>{letterData === null ? '' : letterData.date.toDate().toLocaleDateString()}</p>

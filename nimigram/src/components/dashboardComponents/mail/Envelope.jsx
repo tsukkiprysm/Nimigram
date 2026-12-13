@@ -11,6 +11,11 @@ const FLAP = "M5.80389 5.80328C12.2001 -0.592944 23.1692 0.0155486 23.1692 0.015
 const FOLD_LEFT = "M162.076 151.962L5.8038 286.542";
 const FOLD_RIGHT = "M303.893 151.962L460.196 286.542";
 
+// Selo da carta
+const SEAL_BASE = "M270.38 203.72c-.65 7.55 3.95 17.05 0 25.7-3.96 8.66-12.51 9.44-17.48 12.22s-6.35 7.21-20.06 7.21-14.9-4.46-19.87-7.2c-4.96-2.76-10.02-1.79-14.62-9.68s-2.03-16.03-2.03-23.24c0-7.22-5.33-12.13-2.48-21.72s13.15-11.7 17.02-15.1S219.6 163 231.1 163s16.74 6.83 20.51 8.9 11.78 2.21 16.65 10.87c4.88 8.65 2.77 13.4 2.12 20.95";
+const SEAL_RING = "M265.9 205.93a33.5 33.5 0 0 1-33.4 33.6 33.5 33.5 0 0 1-33.4-33.6 33.5 33.5 0 0 1 33.4-33.6 33.5 33.5 0 0 1 33.4 33.6";
+const SEAL_INNER = "M262.86 206.02a30.36 30.36 0 0 1-30.27 30.46 30.36 30.36 0 0 1-30.26-30.46 30.36 30.36 0 0 1 30.26-30.46 30.36 30.36 0 0 1 30.27 30.46";
+
 // O contorno é desenhado "por dentro": traço com o dobro da espessura visível, cortado pela própria forma
 const INSIDE_STROKE = 5.78844;
 const LINE_STROKE = 2.89422;
@@ -20,6 +25,7 @@ const LINE_STROKE = 2.89422;
   - color: 'pink' | 'blue' | 'white' | 'red' (as cores vêm do CSS, na classe envelope-<cor>)
   - label: texto para leitores de ecrã
   - className: classes extra (para o tamanho, por exemplo)
+  - opened: true | false (para decidir se o selo aparece ou não)
 */
 function Envelope(props) {
     // IDs únicos por instância: com dezenas de envelopes na página, IDs repetidos fariam
@@ -29,6 +35,8 @@ function Envelope(props) {
     const paperClip = `env-paper-${uid}`;
     const frontClip = `env-front-${uid}`;
     const flapClip = `env-flap-${uid}`;
+    const sealBaseGrad = `env-seal-base-${uid}`;
+    const sealRingGrad = `env-seal-ring-${uid}`;
 
     return(
         <svg
@@ -42,6 +50,19 @@ function Envelope(props) {
                 <clipPath id={paperClip}><path d={PAPER}/></clipPath>
                 <clipPath id={frontClip}><path d={FRONT}/></clipPath>
                 <clipPath id={flapClip}><path d={FLAP}/></clipPath>
+                <radialGradient id={sealBaseGrad} cx={0} cy={0} r={1}
+                                gradientTransform="matrix(0 42.9265 -39.5 0 232.5 205.93)"
+                                gradientUnits="userSpaceOnUse">
+                    <stop offset=".74" stopColor="#d01b02"/>
+                    <stop offset="1" stopColor="#6a0e01"/>
+                </radialGradient>
+                <radialGradient id={sealRingGrad} cx={0} cy={0} r={1}
+                                gradientTransform="matrix(0 33.5988 -33.4084 0 232.5 205.93)"
+                                gradientUnits="userSpaceOnUse">
+                    <stop offset=".88" stopColor="#6a0e01"/>
+                    <stop offset=".96" stopColor="#cd1b02"/>
+                    <stop offset="1" stopColor="#6a0e01"/>
+                </radialGradient>
             </defs>
 
             {/* 1. Fundo do envelope */}
@@ -61,6 +82,15 @@ function Envelope(props) {
             {/* 4. Aba */}
             <path className={'env-flap'} d={FLAP}/>
             <path className={'env-line'} d={FLAP} strokeWidth={INSIDE_STROKE} clipPath={`url(#${flapClip})`}/>
+
+            {/* 5. Selo de cera*/}
+            {props.opened === false &&
+                <g className={'env-seal'}>
+                    <path d={SEAL_BASE} fill={`url(#${sealBaseGrad})`}/>
+                    <path d={SEAL_RING} fill={`url(#${sealRingGrad})`}/>
+                    <path d={SEAL_INNER} fill={'#810'}/>
+                </g>
+            }
         </svg>
     );
 }

@@ -271,6 +271,11 @@ function LetterPage() {
                 </>}
 
                 {mode === 'view' && <>
+                    <div className={'back-arrow'}>
+                        <button style={{backgroundColor: 'transparent', padding: '0', border: 'none'}} onClick={() => navigate('/dashboard')}>
+                            <img src={arrowBack} alt={'Go back'}/>
+                        </button>
+                    </div>
                     <div className={'letter-container'}>
                         <div className={'letter-content'}>
                             <div className={'letter-info'}>
