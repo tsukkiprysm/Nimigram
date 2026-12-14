@@ -25,7 +25,7 @@
 ::view-transition-old(.slide-out) { animation: slide-out 500ms ease-in both; }
 
 #landing-page-section {
-  height: 100dvh;
+  height: 100svh;
   width: 100vw;
   background: radial-gradient(164.12% 110.93% at 50% 50%, var(--color-pink) 17.31%, var(--color-blue) 49.52%, var(--color-white) 100%);
   display: flex;
@@ -73,7 +73,7 @@
   }
 
   .intro-buttons-divider {
-    border: 1.5px solid var(--color-red);
+    border-top: 2px solid var(--color-red);
     width: 100%;
   }
 
@@ -152,7 +152,7 @@
 
   input {
     padding: 0.60rem 0.60rem;
-    border: 0.1rem solid var(--color-red);
+    border: 2px solid var(--color-red);
     border-radius: 0.3rem;
     font-family: Georgia, 'Times New Roman', Times, serif;
     font-size: clamp(1rem, 3vw, 1.2rem)
@@ -176,7 +176,7 @@
   top: 3vh;
   background-color: color-mix(in srgb, var(--color-white), transparent 30%);
   padding: 0.5rem 1rem;
-  border: 1.5px solid var(--color-pink);
+  border: 2px solid var(--color-pink);
   border-radius: 5px;
   animation: popup 8s ease-in-out forwards;
 
@@ -191,7 +191,7 @@
 
 #dashboard {
   padding: 6vw;
-  height: 100dvh;
+  height: 100svh;
   width: 100vw;
   background: radial-gradient(135.63% 98.68% at 50% 50%, var(--color-white) 27.88%, var(--color-pink) 100%);
   display: flex;
@@ -213,7 +213,7 @@
   }
 
   hr {
-    border: 1px solid var(--color-red);
+    border-top: 2px solid var(--color-red);
     width: 100%;
   }
 
@@ -278,7 +278,7 @@
 #navbar {
   padding: 0.40rem 1rem;
   background-color: var(--color-white);
-  border: 1.5px solid var(--color-red);
+  border: 2px solid var(--color-red);
   border-radius: 10rem;
   display: flex;
   justify-content: space-between;
@@ -305,7 +305,7 @@
 
   .letter-choose-addresse {
     max-width: 100%;
-    max-height: calc(100dvh - 20vh);
+    max-height: calc(100svh - 20vh);
     display: flex;
     flex-direction: column;
 
@@ -319,14 +319,14 @@
       min-height: 0;
       overflow: auto;
       background-color: var(--color-white);
-      border: 1.5px solid var(--color-red);
+      border: 2px solid var(--color-red);
       border-radius: 0.5rem;
     }
   }
 
   .letter-container {
     flex: 1;
-    min-height: calc(100dvh - 20vh);
+    min-height: calc(100svh - 20vh);
     display: flex;
     max-width: 100%;
 
@@ -335,7 +335,7 @@
       flex: 1;
       padding: 4vh 6vw;
       background-color: var(--color-white);
-      border: 1.5px solid var(--color-red);
+      border: 2px solid var(--color-red);
       border-radius: 0.5rem;
 
       .bn-root, .bn-editor, .bn-suggestion-menu, .bn-suggestion-menu-item {
@@ -368,7 +368,7 @@
     .envelope-color {
       flex: 1;
       background-color: var(--color-white);
-      border: 1.5px solid var(--color-red);
+      border: 2px solid var(--color-red);
       border-radius: 0.5rem;
       display: flex;
       justify-content: space-between;
@@ -394,7 +394,7 @@
   .letter-send-button {
     background-color: var(--color-red);
     padding: 2rem;
-    border: 1.5px solid var(--color-white);
+    border: 2px solid var(--color-white);
     border-radius: 0.5rem;
     color: var(--color-white);
 
@@ -440,7 +440,7 @@
   height: 90vh;
   background-color: var(--color-white);
   border-radius: 3rem;
-  border: solid 0.2rem var(--color-red);
+  border: solid 2px var(--color-red);
   padding: clamp(1rem, 10%, 1.5rem);
   display: flex;
   flex-direction: column;
@@ -450,7 +450,7 @@
     width: min(100%, 600px);
     margin-top: 15px;
     margin-bottom: 15px;
-    border: 1px solid var(--color-red);
+    border-top: 2px solid var(--color-red);
     border-radius: 10rem;
   }
 }
@@ -468,7 +468,7 @@
 #search-user-input {
   width: min(100%, 600px);
   padding: 0.60rem;
-  border: 1.5px solid var(--color-red);
+  border: 2px solid var(--color-red);
   border-radius: 10px;
   font-size: clamp(1rem, 2vw, 1.2rem);
   margin-top: 20px;
@@ -483,11 +483,11 @@
   justify-content: space-between;
   align-items: center;
   padding: 20px 0;
-  border-bottom: 1.5px solid var(--color-red);
+  border-bottom: 2px solid var(--color-red);
 
   img {
     width: clamp(3rem, 10vw, 4rem);
-    border: 1.5px solid var(--color-red);
+    border: 2px solid var(--color-red);
     border-radius: 100rem;
   }
 
@@ -500,7 +500,7 @@
   button {
     background-color: var(--color-blue);
     padding: 10px;
-    border: 1.5px solid var(--color-red);
+    border: 2px solid var(--color-red);
     color: var(--color-red);
     font-size: clamp(1rem, 2vw, 1.2rem);
     border-radius: 10px;
@@ -518,7 +518,7 @@
   align-items: start;
   padding: 2vh 0;
   gap: 1rem;
-  border-bottom: 1.5px solid var(--color-red);
+  border-bottom: 2px solid var(--color-red);
 
   h2 {
     font-weight: normal;
@@ -587,7 +587,7 @@
 
 #profile-page {
   padding: 6vw;
-  height: 100dvh;
+  height: 100svh;
   width: 100vw;
   background: radial-gradient(135.63% 98.68% at 50% 50%, var(--color-white) 27.88%, var(--color-pink) 100%);
   display: flex;
@@ -622,13 +622,13 @@
 
     hr {
       width: 100%;
-      border-top: 1px solid var(--color-red);
+      border-top: 2px solid var(--color-red);
       margin: 0 0 1rem 0;
     }
 
     button {
       background-color: var(--color-white);
-      border: 1px solid var(--color-red);
+      border: 2px solid var(--color-red);
       padding: 1rem;
       margin-bottom: 1rem;
       border-radius: 8px;
@@ -662,7 +662,7 @@
 .back-arrow {
   position: absolute;
   left: 6vw;
-  top: 6vh;
+  top: 3vh;
 }
 
 .profile-button-container {
@@ -677,20 +677,20 @@
 
   img {
     border-radius: 100%;
-    border: 1.5px solid var(--color-red);
+    border: 2px solid var(--color-red);
   }
 }
 
 .profile-button-nav {
   width: 100%;
   border-radius: 100%;
-  border: 1.5px solid var(--color-red);
+  border: 2px solid var(--color-red);
 }
 
 .new-letter-button {
   background-color: var(--color-white);
   border-radius: 100rem;
-  border: 1.5px solid var(--color-red);
+  border: 2px solid var(--color-red);
   padding: 0.50rem;
   position: absolute;
   bottom: 0;
@@ -725,7 +725,7 @@
 
   #dashboard-listing {
     hr {
-      border: 1.5px solid var(--color-red);
+      border-top: 2px solid var(--color-red);
     }
   }
 
@@ -786,6 +786,10 @@
 
   .notification-button-container {
     max-width: 300px;
+  }
+
+  .back-arrow {
+    top: 6vh;
   }
 }
 
