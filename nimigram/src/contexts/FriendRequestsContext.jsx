@@ -95,13 +95,18 @@ export function FriendRequestsProvider({children}) {
 
     const requestsLoading = pendingRequests === null
 
+    console.log(pendingRequests)
+
+    const newNotifs = pendingRequests && pendingRequests.length > 0 ? true : false;
+
     const value = {
         uid,
         friends,
         friendsLoading,
         requestError,
         pendingRequests,
-        requestsLoading
+        requestsLoading,
+        newNotifs
     }
 
     return(

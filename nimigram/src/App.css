@@ -437,7 +437,7 @@
   left: 50%;
   transform: translate(-50%, -50%);
   width: 90vw;
-  height: 90vh;
+  height: 80vh;
   background-color: var(--color-white);
   border-radius: 3rem;
   border: solid 2px var(--color-red);

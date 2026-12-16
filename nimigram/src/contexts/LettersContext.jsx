@@ -1,7 +1,7 @@
-import {auth, db} from "../firebase/firebase.js"
+import {db} from "../firebase/firebase.js"
 import {useAuth} from "./AuthContext.jsx";
 import {useEffect, useState, createContext, useContext} from "react"
-import {collection, doc, onSnapshot, query, where, orderBy} from "firebase/firestore";
+import {collection, doc, onSnapshot, query, where, orderBy, getDocs} from "firebase/firestore";
 
 const LettersContext = createContext();
 
@@ -14,6 +14,7 @@ export function LettersProvider({children}) {
 
     const [sentLettersDesc, setSentLettersDesc] = useState(null);
     const [receivedLettersDesc, setReceivedLettersDesc] = useState(null);
+    const [newLetter, setNewLetter] = useState(false);
 
     //serve para dependência do useEffects, garantindo que ele corre apenas quando o uid do user muda,
     //ou seja, quando o user loggado muda
@@ -35,10 +36,14 @@ export function LettersProvider({children}) {
 
         const unsubscribeReceivedDesc = onSnapshot(
             query(lettersRef, where('addresse', '==', uid), orderBy('date', 'desc')),
-            (snapshot) => setReceivedLettersDesc(snapshot.docs.map((d) => d.id)),
+            (snapshot) => {
+                setReceivedLettersDesc(snapshot.docs.map((d) => d.id));
+                setNewLetter(snapshot.docs.some((d) => d.data().opened === false));
+            },
             (error) => {
                 console.log(error);
                 setReceivedLettersDesc([]);
+                setNewLetter(false);
             }
         );
 
@@ -53,7 +58,8 @@ export function LettersProvider({children}) {
     const value = {
         sentLettersDesc,
         receivedLettersDesc,
-        lettersLoading
+        lettersLoading,
+        newLetter
     }
 
     return(

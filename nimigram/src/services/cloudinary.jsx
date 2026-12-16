@@ -7,7 +7,7 @@ export const validateImageFile = (file) => {
     }
 
     if (file.size > 5 * 1024 * 1024) {
-        return `A imagem não pode ter mais de 5 MB.`;
+        return 'A imagem não pode ter mais de 5 MB.';
     }
 
     return '';

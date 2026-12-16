@@ -8,13 +8,15 @@ import UserFriends from "../components/dashboardComponents/friends/UserFriends.j
 import NotificationList from "../components/dashboardComponents/notifications/NotificationList.jsx";
 import AddFriendModal from "../components/dashboardComponents/friends/AddFriendModal.jsx";
 import useIsMobile from "../components/useIsMobile.js";
-import {LettersProvider} from "../contexts/LettersContext.jsx";
+import {LettersProvider, useLetter} from "../contexts/LettersContext.jsx";
 import {Navigate} from "react-router-dom";
 import {useAuth} from "../contexts/AuthContext.jsx";
+import {useFriendRequests} from "../contexts/FriendRequestsContext.jsx";
 
 
 export default function Dashboard() {
-    const {uid, userLoggedIn} = useAuth();
+    const {uid, userLoggedIn, profileLoading} = useAuth();
+    const {friendsLoading} = useFriendRequests();
 
     const [list, setList] = useState(<UserMail/>);
     const [listName, setListName] = useState("Meu correio");
@@ -54,28 +56,31 @@ export default function Dashboard() {
             {!uid && !userLoggedIn && <Navigate to={'/'}></Navigate>}
 
             <main id={'dashboard'}>
-                {isMobile && <div className={'profile-button-container'}>
-                    <ProfileButton/>
-                </div>}
-                <ViewTransition>
+                {!profileLoading && !friendsLoading && <>
+                    {isMobile && <div className={'profile-button-container'}>
+                        <ProfileButton/>
+                    </div>}
                     <LettersProvider>
-                        <DashboardListing
-                            list={list}
-                            listName={listName}
-                            addFriendModal={isAddModalOpen}
-                            setAddFriendModal={setIsAddModalOpen}/>
+                        <ViewTransition>
+                            <DashboardListing
+                                list={list}
+                                listName={listName}
+                                addFriendModal={isAddModalOpen}
+                                setAddFriendModal={setIsAddModalOpen}/>
+                        </ViewTransition>
+                        <Navbar
+                            mail={handleChangeToUserMail}
+                            sent={handleChangeToUserSentMail}
+                            friends={handleChangeToUserFriends}
+                            notif = {handleChangeToNotifications}/>
                     </LettersProvider>
-                </ViewTransition>
-                <Navbar
-                    mail={handleChangeToUserMail}
-                    sent={handleChangeToUserSentMail}
-                    friends={handleChangeToUserFriends}
-                    notif = {handleChangeToNotifications}/>
 
-                {isAddModalOpen && <AddFriendModal
-                    addFriendModal={isAddModalOpen}
-                    setAddFriendModal={setIsAddModalOpen}/>}
+                    {isAddModalOpen && <AddFriendModal
+                        addFriendModal={isAddModalOpen}
+                        setAddFriendModal={setIsAddModalOpen}/>}
+                </>}
             </main>
+
         </>
     );
 }

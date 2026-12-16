@@ -102,7 +102,7 @@ const schema = BlockNoteSchema.create({
 
 function LetterPage() {
     const {currentUser, uid} = useAuth();
-    const {friends, friendsLoading, requestError} = useFriendRequests();
+    const {friends, friendsLoading} = useFriendRequests();
 
     const editor = useCreateBlockNote({schema, uploadFile});
 
@@ -264,8 +264,11 @@ function LetterPage() {
                                 <img src={Red} alt={'Red envelope'}/>
                             </button>
                         </div>
-                        <button onClick={(e) => sendLetter(e)} className={'letter-send-button'}>
-                            Enviar
+                        <button
+                            onClick={(e) => sendLetter(e)}
+                            className={'letter-send-button'}
+                            disabled={isSending}>
+                            {isSending ? "Enviando..." : "Enviar"}
                         </button>
                     </div>
                 </>}
