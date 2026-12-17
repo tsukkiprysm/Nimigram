@@ -12,13 +12,14 @@ import Pink from "../assets/pink-env.svg"
 import Blue from "../assets/blue-env.svg"
 import White from "../assets/white-env.svg"
 import Red from "../assets/red-env.svg"
-import {getContentImageUrl, uploadImage, validateImageFile} from "../services/cloudinary.jsx";
+import {getContentImageUrl, uploadImage, validateImageFile} from "../services/cloudinary.js";
 import { BlockNoteSchema, defaultBlockSpecs } from "@blocknote/core";
 import { filterSuggestionItems, insertOrUpdateBlockForSlashMenu } from "@blocknote/core/extensions";
 import { useCreateBlockNote, SuggestionMenuController, getDefaultReactSlashMenuItems } from "@blocknote/react";
 import { createYoutubeBlock } from "../custom_blocks/YoutubeBlock.jsx";
 import { createSpotifyBlock } from "../custom_blocks/SpotifyBlock.jsx";
 import arrowBack from "../assets/arrow_back.svg";
+import ErrorPopup from "../components/ErrorPopup.jsx";
 
 
 const getLocation = () => {
@@ -52,10 +53,10 @@ async function getLocationName(lat, lon) {
         lon,
         format: "jsonv2", //resposta em json
         addressdetails: 1,
-        zoom: 12, // nível freguesia
+        zoom: 12,
     });
 
-    //As diretrizes da API pedem uma identificação de quem está a usa-la (nome da APP + email)
+    //As diretrizes da API pedem uma identificação
     const resp = await fetch(urlNames, {
         headers: { "User-Agent": "Nimigram graziella.mc@ua.pt" },
     });
@@ -69,7 +70,6 @@ async function getLocationName(lat, lon) {
     //guarda o valor da morada numa variavel
     const morada = data.address || {};
 
-    //Como eu só quero o nome da freguesia, tenho de criar uma lista de prioridade onde separo os resultados por níveis, esta lista devolve o primeiro valor que existir
     return (
         morada.suburb ||
         morada.village ||
@@ -115,7 +115,7 @@ function LetterPage() {
     const [content, setContent] = useState('');
     const [envelopeColor, setEnvelopeColor] = useState('white');
     const [isSending, setIsSending] = useState(false);
-    const [error, setError] = useState('');
+    const [error, setError] = useState(null);
 
     //Local, data e hora para mostrar na carta que está sendo visualizada
     const [time, setTime] = useState(null);
@@ -129,7 +129,7 @@ function LetterPage() {
                 (snapshot) => {
                     if (snapshot.exists()) {
                         setContent(snapshot.data().content);
-                        setTime(snapshot.data().date.toDate().toLocaleString());
+                        setTime(snapshot.data().date.toDate().toLocaleDateString());
                         const lat = snapshot.data().location.latitude;
                         const lon = snapshot.data().location.longitude
                         getLocationName(lat, lon).then(setLocation).catch(console.log);
@@ -159,13 +159,16 @@ function LetterPage() {
         if (isSending) return;
 
         if (content === '' || content === null) {
-            setError("Não escreveste nada.");
+            setError({
+                id: Date.now(),
+                message: "Não escreveste nada."
+            });
             console.log(error)
             return;
         }
 
         setIsSending(true);
-        setError('');
+        setError(null);
 
         try {
             const location = await getLocation();
@@ -182,7 +185,10 @@ function LetterPage() {
 
             navigate('/');
         } catch (error) {
-            setError('Não foi possível enviar a carta');
+            setError({
+                id: Date.now(),
+                message: 'Não foi possível enviar a carta'
+            });
             console.log(error);
         } finally {
             setIsSending(false);
@@ -196,6 +202,8 @@ function LetterPage() {
             {!uid && <Navigate to={'/'}></Navigate>}
 
             <main id={'letter-view-page'}>
+                {error && <ErrorPopup key={error?.id} error={error} onClose={() => setError(null)} />}
+
                 {!addresse && mode === 'write' && <>
                     <div className={'back-arrow'}>
                         <button style={{backgroundColor: 'transparent', padding: '0', border: 'none'}} onClick={() => navigate('/dashboard')}>

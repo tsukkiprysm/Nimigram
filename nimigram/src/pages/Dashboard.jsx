@@ -13,7 +13,6 @@ import {Navigate} from "react-router-dom";
 import {useAuth} from "../contexts/AuthContext.jsx";
 import {useFriendRequests} from "../contexts/FriendRequestsContext.jsx";
 
-
 export default function Dashboard() {
     const {uid, userLoggedIn, profileLoading} = useAuth();
     const {friendsLoading} = useFriendRequests();
@@ -21,6 +20,7 @@ export default function Dashboard() {
     const [list, setList] = useState(<UserMail/>);
     const [listName, setListName] = useState("Meu correio");
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+
     const isMobile = useIsMobile();
 
     const handleChangeToUserMail = () => {

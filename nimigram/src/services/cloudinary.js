@@ -1,3 +1,4 @@
+//Dados da minha conta para fazer os uploads
 const CLOUD_NAME = 'eqvhvywn';
 const UPLOAD_PRESET = 'nimigram_images';
 
@@ -15,11 +16,8 @@ export const validateImageFile = (file) => {
 
 // Envia a imagem para o Cloudinary (upload não assinado) e devolve o URL final
 export const uploadImage = async (file) => {
-    if (!CLOUD_NAME || !UPLOAD_PRESET) {
-        throw new Error('Cloudinary não configurado: falta o cloud_name e upload_preset');
-    }
 
-    // O Cloudinary recebe os dados como FormData: o ficheiro e o nome do upload preset
+    // Tipo de dados do Cloudinary; FormData com o ficheiro e o nome do upload preset
     const formData = new FormData();
     formData.append('file', file);
     formData.append('upload_preset', UPLOAD_PRESET);
@@ -39,8 +37,7 @@ export const uploadImage = async (file) => {
     return data.secure_url;
 };
 
-// Pede ao Cloudinary uma versão quadrada, centrada na cara, de 400x400 e otimizada.
-// Só mexe em URLs do Cloudinary (os que têm "/upload/"); qualquer outro fica como está.
+// Pede ao Cloudinary uma versão quadrada e otimizada da foto
 export const getAvatarUrl = (url) => {
     if (!url.includes('/upload/')) return url;
 

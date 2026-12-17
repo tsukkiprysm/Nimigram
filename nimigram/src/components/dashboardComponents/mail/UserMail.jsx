@@ -1,7 +1,6 @@
 import {useLetter} from "../../../contexts/LettersContext.jsx";
-import {useEffect, useState} from "react";
+import {useState} from "react";
 import LetterItem from "./LetterItem.jsx";
-import {useAuth} from "../../../contexts/AuthContext.jsx";
 
 function UserMail(){
     const {receivedLettersDesc, lettersLoading} = useLetter();
@@ -9,10 +8,6 @@ function UserMail(){
     const [order, setOrder] = useState('desc');
 
     const orderedLetters = order === 'asc' ? [...receivedLettersDesc].reverse() : receivedLettersDesc;
-
-    useEffect(() => {
-        console.log(receivedLettersDesc)
-    }, []);
 
     return(
         <>

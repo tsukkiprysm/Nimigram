@@ -40,6 +40,8 @@ export const logout = () => {
     return auth.signOut();
 }
 
+
+//Pretendo implementar futuramente
 /* export const doPasswordReset = (email) => {
     return sendPasswordResetEmail(auth, email);
 }

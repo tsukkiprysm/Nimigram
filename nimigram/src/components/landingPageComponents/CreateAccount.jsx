@@ -5,8 +5,6 @@ import arrowBack from "../../assets/arrow_back.svg";
 import ErrorPopup from "../ErrorPopup.jsx";
 
 export default function CreateAccount(props) {
-    const {userLoggedIn} = useAuth();
-
     const emailRef = useRef('');
     const passwordRef = useRef('');
     const confirmPasswordRef = useRef('');

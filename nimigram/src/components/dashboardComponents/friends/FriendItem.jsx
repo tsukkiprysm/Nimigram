@@ -2,7 +2,6 @@ import {useEffect, useState} from "react";
 import {db} from "../../../firebase/firebase.js";
 import {doc, onSnapshot} from "firebase/firestore";
 import BlankPfp from "../../../assets/blank_pfp.svg";
-import {useNavigate, Link} from "react-router-dom";
 
 function FriendItem(props) {
     // Perfil do amigo (null se ainda não chegou ou se não existe)

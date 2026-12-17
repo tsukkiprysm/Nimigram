@@ -16,9 +16,6 @@ export function LettersProvider({children}) {
     const [receivedLettersDesc, setReceivedLettersDesc] = useState(null);
     const [newLetter, setNewLetter] = useState(false);
 
-    //serve para dependência do useEffects, garantindo que ele corre apenas quando o uid do user muda,
-    //ou seja, quando o user loggado muda
-
     useEffect(() => {
         const lettersRef = collection(db, 'letters');
 
@@ -30,7 +27,7 @@ export function LettersProvider({children}) {
             },
             (error) => {
                 console.log(error);
-                setSentLettersDesc([]); // um erro não deve bloquear a app
+                setSentLettersDesc([]);
             }
         );
 

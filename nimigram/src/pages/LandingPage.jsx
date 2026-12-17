@@ -10,10 +10,6 @@ import CompleteProfile from "../components/landingPageComponents/CompleteProfile
 function LandingPage() {
     const {userLoggedIn, userProfile, profileLoading} = useAuth();
 
-    //console.log('UserProfile lp: ' + userProfile);
-    //console.log('ProfileLoading lp: ' + profileLoading);
-    //console.log('UserLoggedIn lp: ' + userLoggedIn);
-
     //content salvo como string para depois ser usado para a comparação do switch
     const [content, setContent] = useState('welcome');
 
@@ -55,7 +51,6 @@ function LandingPage() {
     return(
         <>
             {/*Manda o utilizador para o dashboard caso já esteja logado e tenha perfil*/}
-            {/*userLoggedIn && !userProfile && <p>Carregando...</p>*/}
             {userLoggedIn && userProfile && (<Navigate to={'/dashboard'} replace={true}/>)}
             <section id={'landing-page-section'}>
                 {renderContent()}

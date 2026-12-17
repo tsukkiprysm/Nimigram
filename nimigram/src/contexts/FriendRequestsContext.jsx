@@ -1,5 +1,5 @@
 import {useEffect, useState, createContext, useContext, useMemo} from "react"
-import {collection, doc, onSnapshot, query, where} from "firebase/firestore";
+import {collection, onSnapshot, query, where} from "firebase/firestore";
 import {db} from "../firebase/firebase.js";
 import {useAuth} from "./AuthContext.jsx";
 
@@ -16,7 +16,6 @@ export function FriendRequestsProvider({children}) {
     const [sentFriends, setSentFriends] = useState(null);
     const [receivedFriends, setReceivedFriends] = useState(null);
     const [pendingRequests, setPendingRequests] = useState(null);
-    const [requestError, setRequestError] = useState('');
 
     const uid = currentUser ? currentUser.uid : null;
 
@@ -39,7 +38,6 @@ export function FriendRequestsProvider({children}) {
 
         const handleError = (error) => {
             console.log(error);
-            setRequestError('Não foi possível carregar os amigos.');
             setSentFriends([]);
             setReceivedFriends([]);
         }
@@ -82,11 +80,9 @@ export function FriendRequestsProvider({children}) {
                     return {id: docSnap.id, requester: data.requester, requested: data.requested}
                 });
                 setPendingRequests(notifs);
-                setRequestError('');
             },
             (error) => {
                 console.log(error);
-                setRequestError('Não foi possível carregar as solicitações.');
                 setPendingRequests(null);
             });
     }, [uid]);
@@ -103,7 +99,6 @@ export function FriendRequestsProvider({children}) {
         uid,
         friends,
         friendsLoading,
-        requestError,
         pendingRequests,
         requestsLoading,
         newNotifs

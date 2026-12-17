@@ -16,11 +16,6 @@
   100%      { opacity: 0; transform: translateY(-10px); }
 }
 
-@keyframes typing {
-  from {width: 0; display: none}
-  to {width: 100%; display: inline-block}
-}
-
 ::view-transition-new(.slide-in)  { animation: slide-in 500ms ease-out 1000ms both; }
 ::view-transition-old(.slide-out) { animation: slide-out 500ms ease-in both; }
 
@@ -104,11 +99,6 @@
     white-space: nowrap;
     font-size: clamp(1.2rem, 4vw, 1.4rem);
     margin: 0 auto 0.5rem auto;
-    animation: typing 2s steps(30, end) 500ms;
-  }
-
-  h1 {
-    animation: fadeIn 2s ease-out 2s;
   }
 }
 
@@ -172,7 +162,7 @@
 }
 
 .error-popup {
-  position: absolute;
+  position: fixed;
   top: 3vh;
   background-color: color-mix(in srgb, var(--color-white), transparent 30%);
   padding: 0.5rem 1rem;
@@ -348,6 +338,7 @@
       display: flex;
       justify-content: space-between;
       color: color-mix(in srgb, var(--color-text), transparent 50%);
+      margin-bottom: 1rem;
     }
 
     h1 {
@@ -437,7 +428,7 @@
   left: 50%;
   transform: translate(-50%, -50%);
   width: 90vw;
-  height: 80vh;
+  height: 65vh;
   background-color: var(--color-white);
   border-radius: 3rem;
   border: solid 2px var(--color-red);

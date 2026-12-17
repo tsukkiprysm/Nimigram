@@ -1,13 +1,11 @@
-import {useEffect, useRef, useState} from "react";
-import {Navigate, Link} from "react-router-dom";
+import {useRef, useState} from "react";
 import {login} from "../../firebase/auth.js";
-import {useAuth} from "../../contexts/AuthContext.jsx";
 import arrowBack from "../../assets/arrow_back.svg";
 import ErrorPopup from "../ErrorPopup.jsx";
 
 export default function Login(props) {
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
+    const emailRef = useRef(null);
+    const passwordRef = useRef(null);
     const [isSingingIn, setIsSingingIn] = useState(false);
     const [error, setError] = useState('');
 
@@ -17,7 +15,7 @@ export default function Login(props) {
             try {
                 setError(null);
                 setIsSingingIn(true);
-                await login(email, password);
+                await login(emailRef.current.value, passwordRef.current.value);
                 console.log('User logado!');
             } catch (error) {
                 setError({
@@ -49,7 +47,7 @@ export default function Login(props) {
                             type={'email'}
                             placeholder={'Insira seu email'}
                             required
-                            onChange={(e) => setEmail(e.target.value)}
+                            ref={emailRef}
                         />
                     </label>
                     <label>
@@ -59,7 +57,7 @@ export default function Login(props) {
                             type={'password'}
                             placeholder={'Insira sua senha'}
                             required
-                            onChange={(e) => setPassword(e.target.value)}
+                            ref={passwordRef}
                         />
                     </label>
                     <button

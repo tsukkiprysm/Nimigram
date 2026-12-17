@@ -48,9 +48,9 @@ export default function CompleteProfile(props) {
         try {
             const userCollectionRef = collection(db, 'users');
 
-            //ler sobre o runTransaction
+            //evita que dois utilizadores enviem o mesmo user ao mesmo tempo, cenário irrealista para esse projeto mas é bom saber
             await runTransaction(db, async (transaction) => {
-                //depois checar se o username está disponível
+                //checa se o username está disponível
                 const userDocs = await getDocs(userCollectionRef);
                 userDocs.forEach((doc) => {
                     const snapshotData = doc.data();

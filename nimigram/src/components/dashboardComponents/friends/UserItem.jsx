@@ -1,6 +1,6 @@
 import {useEffect, useState} from "react";
 import {db} from "../../../firebase/firebase.js"
-import {collection, doc, getDocs, addDoc, setDoc, onSnapshot} from "firebase/firestore";
+import {doc, setDoc, onSnapshot} from "firebase/firestore";
 import {useAuth} from "../../../contexts/AuthContext.jsx";
 
 function UserItem(props) {
@@ -34,8 +34,6 @@ function UserItem(props) {
             }
         )
     }, [uidCombo]);
-    //não muda ent n faz diferença nas dependências mas é o
-    // correto de fazer (procurar sobre isso na documentação)
 
     //pra verificar os que foram enviados ao user e não apenas os que o user enviou
     useEffect(() => {

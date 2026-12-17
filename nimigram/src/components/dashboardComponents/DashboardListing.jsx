@@ -1,11 +1,7 @@
 import Add from "../../assets/add.svg";
-import useIsMobile from "../useIsMobile.js";
-import {Navigate, useNavigate} from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 
 function DashboardListing(props) {
-
-    const isMobile = useIsMobile();
-
     const navigate = useNavigate();
 
     return(
